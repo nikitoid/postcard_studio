@@ -19,6 +19,8 @@
 
 ## 2. Визуальный стиль и дизайн-система (Editorial / Boutique Stationery)
 
+> 📐 **Мастер дизайн-системы**: Полная спецификация токенов, анимаций, состояний hover/focus и правил доступности зафиксирована в [design-system/MASTER.md](file:///D:/AntigravityProjects/postcard_studio-web/design-system/MASTER.md). При разработке UI-компонентов всегда сверяться с этим файлом.
+
 Эстетика вдохновлена винтажными художественными журналами, тактильной текстурной бумагой и премиальной авторской канцелярией.
 
 ### Цветовая палитра
@@ -101,6 +103,8 @@ export type ColorSwatch = {
 ```
 postcard_studio-web/
 ├── ARCHITECTURE.md                 # Главный архитектурный документ (этот файл)
+├── design-system/
+│   └── MASTER.md                   # Спецификация дизайн-системы (UI UX Pro Max)
 ├── index.html                      # HTML-контейнер с подключением шрифтов и шрифтовым сглаживанием
 ├── package.json                    # Зависимости и npm-скрипты
 ├── postcss.config.js               # PostCSS конфигурация (Tailwind, Autoprefixer)
@@ -157,10 +161,13 @@ postcard_studio-web/
   - Реализованы типы в `src/types/postcard.ts`.
   - Реализовано геометрическое ядро `src/lib/geometry.ts` с clamp и сеткой пресетов 3x3.
   - Настроены мгновенные unit-тесты (`vitest run`) со 100% прохождением.
-- [ ] **Шаг 2: Каталог открыток и адаптивный интерактивный холст (Ожидает)**
-  - Добавление шаблонов открыток в `src/assets/cards/`.
-  - Загрузка через `import.meta.glob`.
-  - Адаптивный рендеринг холста с сохранением Aspect Ratio и автоматическим определением ориентации.
+- [x] **Шаг 2: Каталог открыток и адаптивный интерактивный холст**
+  - Разработана дизайн-система проекта [design-system/MASTER.md](file:///D:/AntigravityProjects/postcard_studio-web/design-system/MASTER.md) с помощью UI UX Pro Max (Warm Editorial / Boutique Stationery).
+  - Созданы 3 стильные векторные демо-открытки (`demo-01.svg`, `demo-02.svg`, `demo-03.svg`) с точными атрибутами `width`/`height`/`viewBox`.
+  - Реализован автоматический подхват шаблонов через `import.meta.glob` (`src/hooks/useCardTemplates.ts` и `src/data/cards.ts`).
+  - Реализован хук габаритов и ориентации `useImageDimensions` с безопасным фолбэком 1200x1600.
+  - Реализован доступный компонент галереи `CardPicker` с микроанимациями, tactile feedback и Empty State.
+  - Написаны быстрые юнит-тесты (`src/components/__tests__/CardPicker.test.tsx`), 29/29 тестов проходят.
 - [ ] **Шаг 3: Редактор подписи и интерактивное перетаскивание (Drag & Drop) (Ожидает)**
   - Поля ввода «Кому» и «От кого».
   - Выбор шрифта, цвета, размера текста и тени.

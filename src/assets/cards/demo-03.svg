@@ -1,0 +1,107 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad-03" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F5F1" />
+      <stop offset="35%" stop-color="#F7F4EC" />
+      <stop offset="100%" stop-color="#F1ECE4" />
+    </linearGradient>
+
+    <!-- Botanical Leaf Style 1 -->
+    <path id="leaf-primary" d="M0 0 C 12 -18, 32 -18, 44 0 C 32 18, 12 18, 0 0 Z" fill="#2C4A3E" fill-opacity="0.75" />
+    <!-- Botanical Leaf Style 2 (Sage) -->
+    <path id="leaf-sage" d="M0 0 C 8 -14, 26 -14, 34 0 C 26 14, 8 14, 0 0 Z" fill="#607D6E" fill-opacity="0.65" />
+    <!-- Botanical Berry/Bud -->
+    <circle id="berry" r="4.5" fill="#C56A4A" fill-opacity="0.8" />
+    <!-- Gold Accent Star / Stamen -->
+    <circle id="gold-dot" r="2.5" fill="#C9A227" fill-opacity="0.85" />
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1200" fill="url(#bg-grad-03)" />
+
+  <!-- Delicate Editorial Framing -->
+  <rect x="55" y="55" width="1490" height="1090" rx="6" fill="none" stroke="#2C4A3E" stroke-width="1" stroke-opacity="0.25" />
+  <rect x="68" y="68" width="1464" height="1064" rx="3" fill="none" stroke="#C9A227" stroke-width="0.75" stroke-dasharray="8 6" stroke-opacity="0.4" />
+
+  <!-- Botanical Cluster - Left & Top-Left -->
+  <!-- Main Left Branch 1 (Rising) -->
+  <g id="botanical-left">
+    <!-- Main stem curved along left border -->
+    <path d="M70 1150 C 90 900, 120 700, 100 500 C 85 350, 140 220, 240 120 C 320 60, 480 75, 600 70" 
+          stroke="#2C4A3E" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7" fill="none" />
+
+    <!-- Sub-branch Lower Left -->
+    <path d="M95 950 C 160 920, 210 880, 220 820" stroke="#2C4A3E" stroke-width="1.5" stroke-opacity="0.6" fill="none" />
+    <g transform="translate(140, 930) rotate(-35)"><use href="#leaf-primary" /><circle cx="22" cy="0" r="1.5" fill="#C9A227" opacity="0.6" /></g>
+    <g transform="translate(180, 895) rotate(-20)"><use href="#leaf-sage" /></g>
+    <g transform="translate(220, 820) rotate(-60)"><use href="#leaf-primary" transform="scale(0.85)" /></g>
+    <use href="#berry" x="225" y="810" />
+
+    <!-- Sub-branch Mid-Left -->
+    <path d="M108 720 C 180 700, 240 640, 260 560" stroke="#2C4A3E" stroke-width="1.5" stroke-opacity="0.6" fill="none" />
+    <g transform="translate(150, 710) rotate(-25)"><use href="#leaf-sage" /></g>
+    <g transform="translate(205, 670) rotate(-45)"><use href="#leaf-primary" /></g>
+    <g transform="translate(250, 610) rotate(-65)"><use href="#leaf-sage" transform="scale(0.9)" /></g>
+    <g transform="translate(260, 560) rotate(-85)"><use href="#leaf-primary" transform="scale(0.8)" /></g>
+    <use href="#berry" x="270" y="555" />
+    <use href="#gold-dot" x="250" y="575" />
+
+    <!-- Sub-branch Upper-Left -->
+    <path d="M102 460 C 170 420, 230 360, 270 290" stroke="#2C4A3E" stroke-width="1.5" stroke-opacity="0.6" fill="none" />
+    <g transform="translate(145, 440) rotate(-40)"><use href="#leaf-primary" /></g>
+    <g transform="translate(195, 395) rotate(-55)"><use href="#leaf-sage" /></g>
+    <g transform="translate(245, 335) rotate(-60)"><use href="#leaf-primary" /></g>
+    <g transform="translate(270, 290) rotate(-75)"><use href="#leaf-sage" transform="scale(0.8)" /></g>
+    <use href="#berry" x="280" y="280" />
+    <use href="#berry" x="260" y="295" />
+
+    <!-- Top Sweep Leaves (Left to Center-Top) -->
+    <path d="M240 120 C 310 90, 420 80, 520 85 C 600 90, 680 75, 760 95" 
+          stroke="#2C4A3E" stroke-width="1.5" stroke-opacity="0.55" fill="none" />
+    <g transform="translate(290, 105) rotate(-15)"><use href="#leaf-sage" /></g>
+    <g transform="translate(365, 88) rotate(5)"><use href="#leaf-primary" /></g>
+    <g transform="translate(440, 82) rotate(-5)"><use href="#leaf-sage" /></g>
+    <g transform="translate(520, 85) rotate(10)"><use href="#leaf-primary" transform="scale(0.85)" /></g>
+    <g transform="translate(610, 82) rotate(-10)"><use href="#leaf-sage" transform="scale(0.8)" /></g>
+    <g transform="translate(690, 80) rotate(15)"><use href="#leaf-primary" transform="scale(0.75)" /></g>
+    <g transform="translate(760, 95) rotate(25)"><use href="#leaf-sage" transform="scale(0.7)" /></g>
+    <use href="#berry" x="770" y="98" />
+    <use href="#gold-dot" x="530" y="75" />
+    <use href="#gold-dot" x="375" y="75" />
+
+    <!-- Delicate Offshoot Leaflets on Main Stem -->
+    <g transform="translate(82, 830) rotate(-70)"><use href="#leaf-sage" transform="scale(0.75)" /></g>
+    <g transform="translate(85, 630) rotate(-65)"><use href="#leaf-primary" transform="scale(0.75)" /></g>
+    <g transform="translate(90, 370) rotate(-50)"><use href="#leaf-sage" transform="scale(0.8)" /></g>
+    <g transform="translate(125, 230) rotate(-35)"><use href="#leaf-primary" transform="scale(0.85)" /></g>
+    <g transform="translate(180, 160) rotate(-25)"><use href="#leaf-sage" transform="scale(0.8)" /></g>
+  </g>
+
+  <!-- Botanical Accent Buds / Berries Cluster -->
+  <g>
+    <use href="#berry" x="145" y="695" />
+    <use href="#berry" x="190" y="380" />
+    <use href="#berry" x="430" y="95" />
+    <use href="#berry" x="600" y="92" />
+    <use href="#gold-dot" x="155" y="700" />
+    <use href="#gold-dot" x="180" y="375" />
+  </g>
+
+  <!-- Top Right Editorial Header (leaving middle/bottom open) -->
+  <g transform="translate(1480, 95)">
+    <text x="0" y="0" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#2C4A3E" fill-opacity="0.65" text-anchor="end">
+      BOTANICAL COLLECTION
+    </text>
+    <text x="0" y="16" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="11" letter-spacing="1" fill="#C56A4A" fill-opacity="0.8" text-anchor="end">
+      No. 03 • Herbarium
+    </text>
+  </g>
+
+  <!-- Subtle Bottom Right Corner Accent Mark -->
+  <g transform="translate(1480, 1115)">
+    <circle cx="0" cy="0" r="2.5" fill="#C9A227" opacity="0.6" />
+    <circle cx="-10" cy="0" r="1.5" fill="#2C4A3E" opacity="0.4" />
+    <circle cx="0" cy="-10" r="1.5" fill="#2C4A3E" opacity="0.4" />
+  </g>
+</svg>
+

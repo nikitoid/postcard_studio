@@ -1,0 +1,79 @@
+<svg width="1200" height="1600" viewBox="0 0 1200 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad-01" x1="0" y1="0" x2="1200" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9F5" />
+      <stop offset="50%" stop-color="#FAF6F0" />
+      <stop offset="100%" stop-color="#F4ECE1" />
+    </linearGradient>
+    <radialGradient id="sun-glow" cx="600" cy="220" r="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1600" fill="url(#bg-grad-01)" />
+
+  <!-- Outer Architectural Border (Terracotta) -->
+  <rect x="60" y="60" width="1080" height="1480" rx="4" fill="none" stroke="#C56A4A" stroke-width="2" stroke-opacity="0.7" />
+
+  <!-- Inner Architectural Border (Antique Gold) -->
+  <rect x="76" y="76" width="1048" height="1448" fill="none" stroke="#C9A227" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.65" />
+
+  <!-- Corner Flourishes -->
+  <g stroke="#C56A4A" stroke-width="1.5" stroke-opacity="0.75" fill="none">
+    <!-- Top-Left -->
+    <path d="M50 76 H76 V50" />
+    <circle cx="76" cy="76" r="3" fill="#C9A227" stroke="none" />
+
+    <!-- Top-Right -->
+    <path d="M1150 76 H1124 V50" />
+    <circle cx="1124" cy="76" r="3" fill="#C9A227" stroke="none" />
+
+    <!-- Bottom-Left -->
+    <path d="M50 1524 H76 V1550" />
+    <circle cx="76" cy="1524" r="3" fill="#C9A227" stroke="none" />
+
+    <!-- Bottom-Right -->
+    <path d="M1150 1524 H1124 V1550" />
+    <circle cx="1124" cy="1524" r="3" fill="#C9A227" stroke="none" />
+  </g>
+
+  <!-- Top Minimalist Ornament -->
+  <circle cx="600" cy="210" r="120" fill="url(#sun-glow)" />
+  
+  <g stroke="#C56A4A" stroke-width="1.2" stroke-linecap="round" fill="none">
+    <!-- Central Arch Emblem -->
+    <path d="M540 250 A60 60 0 0 1 660 250" stroke="#C9A227" stroke-width="1.5" />
+    <path d="M555 250 A45 45 0 0 1 645 250" stroke="#C56A4A" stroke-width="1" stroke-dasharray="3 3" />
+    
+    <!-- Rising Sun Rays -->
+    <line x1="600" y1="160" x2="600" y2="175" stroke="#C9A227" stroke-width="1.5" />
+    <line x1="565" y1="175" x2="575" y2="187" stroke="#C9A227" stroke-width="1.2" />
+    <line x1="635" y1="175" x2="625" y2="187" stroke="#C9A227" stroke-width="1.2" />
+    <line x1="540" y1="205" x2="553" y2="212" stroke="#C9A227" stroke-width="1.2" />
+    <line x1="660" y1="205" x2="647" y2="212" stroke="#C9A227" stroke-width="1.2" />
+
+    <!-- Center Accent Dot -->
+    <circle cx="600" cy="215" r="3.5" fill="#C56A4A" stroke="none" />
+  </g>
+
+  <!-- Fine Editorial Divider -->
+  <g transform="translate(600, 275)">
+    <line x1="-120" y1="0" x2="-20" y2="0" stroke="#C9A227" stroke-width="1" stroke-opacity="0.5" />
+    <polygon points="0,-4 4,0 0,4 -4,0" fill="#C56A4A" opacity="0.8" />
+    <line x1="20" y1="0" x2="120" y2="0" stroke="#C9A227" stroke-width="1" stroke-opacity="0.5" />
+  </g>
+
+  <!-- Editorial Sub-brand Footnote -->
+  <text x="600" y="305" font-family="'Inter', sans-serif" font-size="11" font-weight="500" letter-spacing="4" fill="#1F1B16" fill-opacity="0.4" text-anchor="middle">
+    EDITION NO. 01 • MINIMAL
+  </text>
+
+  <!-- Bottom Accent Seal -->
+  <g transform="translate(600, 1500)">
+    <line x1="-40" y1="0" x2="40" y2="0" stroke="#C9A227" stroke-width="0.75" stroke-opacity="0.4" />
+    <circle cx="0" cy="0" r="2" fill="#C56A4A" opacity="0.6" />
+  </g>
+</svg>
+
