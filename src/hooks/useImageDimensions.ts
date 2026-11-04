@@ -58,12 +58,23 @@ export function useImageDimensions(src: string | undefined): ImageDimensions {
 
     let isCancelled = false;
 
+    if (knownDim) {
+      setDimensions({
+        width: knownDim.width,
+        height: knownDim.height,
+        orientation: knownDim.orientation,
+        isLoading: false,
+        error: null,
+      });
+      return;
+    }
+
     setDimensions((prev) => ({
       ...prev,
-      width: knownDim?.width ?? prev.width,
-      height: knownDim?.height ?? prev.height,
-      orientation: knownDim?.orientation ?? prev.orientation,
-      isLoading: !knownDim,
+      width: prev.width,
+      height: prev.height,
+      orientation: prev.orientation,
+      isLoading: true,
       error: null,
     }));
 

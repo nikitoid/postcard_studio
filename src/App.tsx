@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { CardStage } from './components/CardStage';
 import { ControlsPanel } from './components/ControlsPanel';
+import { ExportButton } from './components/ExportButton';
+import { ToastProvider } from './components/ToastProvider';
 import { useCardTemplates } from './hooks/useCardTemplates';
 import { FONTS } from './data/fonts';
 import { getTemplateOrientation } from './data/cards';
@@ -12,6 +14,7 @@ import { Sparkles } from 'lucide-react';
 export const App: React.FC = () => {
   const templates = useCardTemplates();
   const [selectedCard, setSelectedCard] = useState<CardTemplate | null>(templates[0] ?? null);
+  const cardContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!selectedCard && templates.length > 0) {
@@ -95,25 +98,31 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12">
+    <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12 pb-28 sm:pb-32 lg:pb-12 overflow-x-hidden">
+      {/* Toast notifications container */}
+      <ToastProvider />
+
       {/* Header */}
       <header className="max-w-6xl mx-auto w-full text-center py-6 sm:py-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C56A4A]/10 text-[#C56A4A] text-xs font-semibold tracking-widest uppercase mb-3">
-          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Boutique Stationery Studio</span>
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#C56A4A]/10 via-[#C9A227]/15 to-[#C56A4A]/10 border border-[#C9A227]/30 text-[#C56A4A] text-xs font-semibold tracking-widest uppercase mb-3 shadow-xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#C9A227]" aria-hidden="true" />
+          <span className="text-[#1F1B16]/80 font-medium">Boutique Stationery Studio</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-serif text-[#1F1B16] tracking-tight">
+        <h1
+          className="text-4xl sm:text-5xl font-serif text-[#1F1B16] tracking-tight"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
           Postcard Studio
         </h1>
-        <p className="mt-2 text-sm text-[#1F1B16]/70 max-w-lg mx-auto">
-          Создавайте и оформляйте персональные открытки с авторской типографикой
+        <p className="mt-2 text-sm sm:text-base text-[#1F1B16]/70 max-w-lg mx-auto font-sans leading-relaxed">
+          Создавайте и оформляйте персональные открытки с авторской кириллической типографикой
         </p>
       </header>
 
-      {/* Main Studio Area */}
-      <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-auto">
-        {/* Left Column: Full Controls Panel */}
-        <div className="lg:col-span-5">
+      {/* Main Studio Area: Responsive Desktop vs Mobile layout */}
+      <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-8 items-start my-auto">
+        {/* Left Column (Desktop) / Second Section (Mobile): Controls Panel */}
+        <div className="order-2 lg:order-1 w-full">
           <ControlsPanel
             templates={templates}
             selectedCard={selectedCard}
@@ -125,16 +134,44 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* Right Column: Active Card Preview Stage */}
-        <div className="lg:col-span-7 sticky top-8">
+        {/* Right Column (Desktop) / First Section (Mobile): Active Card Stage & Desktop CTA */}
+        <div className="order-1 lg:order-2 w-full lg:sticky lg:top-8 flex flex-col gap-6">
           <CardStage
+            stageRef={cardContainerRef}
             template={selectedCard}
             signature={signature}
             onPositionChange={handlePositionChange}
             onStageDimensionsChange={setStageDimensions}
           />
+
+          {/* Desktop Export Button */}
+          <div className="hidden lg:block" data-testid="desktop-export-container">
+            <ExportButton
+              targetRef={cardContainerRef}
+              to={signature.to}
+              from={signature.from}
+              stageDimensions={stageDimensions}
+              templateName={selectedCard?.name}
+            />
+          </div>
         </div>
       </main>
+
+      {/* Mobile Sticky Bottom Export Bar */}
+      <div
+        data-testid="mobile-export-bar"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 p-4 bg-[#F7F2EA]/90 backdrop-blur-md border-t border-[#1F1B16]/10 shadow-[0_-4px_24px_rgba(31,27,22,0.08)]"
+      >
+        <div className="max-w-md mx-auto">
+          <ExportButton
+            targetRef={cardContainerRef}
+            to={signature.to}
+            from={signature.from}
+            stageDimensions={stageDimensions}
+            templateName={selectedCard?.name}
+          />
+        </div>
+      </div>
 
       {/* Footer */}
       <footer className="text-center py-8 text-xs text-[#1F1B16]/50">
