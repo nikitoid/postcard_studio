@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { CardOrientation } from '../types/postcard';
+import { KNOWN_CARD_DIMENSIONS, extractCardId } from '../data/cards';
 
 export const DEFAULT_CARD_WIDTH = 1200;
 export const DEFAULT_CARD_HEIGHT = 1600;
@@ -26,11 +27,17 @@ export function getOrientation(width: number, height: number): CardOrientation {
  * Employs a robust 1200x1600 fallback if dimensions are zero or loading fails.
  */
 export function useImageDimensions(src: string | undefined): ImageDimensions {
+  const cardId = src ? extractCardId(src) : '';
+  const known = KNOWN_CARD_DIMENSIONS[cardId];
+  const initialWidth = known?.width ?? DEFAULT_CARD_WIDTH;
+  const initialHeight = known?.height ?? DEFAULT_CARD_HEIGHT;
+  const initialOrientation = known?.orientation ?? 'portrait';
+
   const [dimensions, setDimensions] = useState<ImageDimensions>({
-    width: DEFAULT_CARD_WIDTH,
-    height: DEFAULT_CARD_HEIGHT,
-    orientation: 'portrait',
-    isLoading: Boolean(src),
+    width: initialWidth,
+    height: initialHeight,
+    orientation: initialOrientation,
+    isLoading: Boolean(src && !known),
     error: null,
   });
 
@@ -46,11 +53,17 @@ export function useImageDimensions(src: string | undefined): ImageDimensions {
       return;
     }
 
+    const currentCardId = extractCardId(src);
+    const knownDim = KNOWN_CARD_DIMENSIONS[currentCardId];
+
     let isCancelled = false;
 
     setDimensions((prev) => ({
       ...prev,
-      isLoading: true,
+      width: knownDim?.width ?? prev.width,
+      height: knownDim?.height ?? prev.height,
+      orientation: knownDim?.orientation ?? prev.orientation,
+      isLoading: !knownDim,
       error: null,
     }));
 

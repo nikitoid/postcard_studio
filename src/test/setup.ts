@@ -26,3 +26,28 @@ if (typeof document !== 'undefined') {
 if (typeof HTMLImageElement !== 'undefined') {
   HTMLImageElement.prototype.decode = () => Promise.resolve();
 }
+
+// Mock for Element Pointer Capture API and PointerEvent
+if (typeof window !== 'undefined' && !window.PointerEvent) {
+  class MockPointerEvent extends MouseEvent {
+    pointerId: number;
+    constructor(type: string, params: PointerEventInit = {}) {
+      super(type, params);
+      this.pointerId = params.pointerId ?? 0;
+    }
+  }
+  window.PointerEvent = MockPointerEvent as unknown as typeof PointerEvent;
+}
+
+if (typeof Element !== 'undefined') {
+  if (!Element.prototype.setPointerCapture) {
+    Element.prototype.setPointerCapture = () => {};
+  }
+  if (!Element.prototype.releasePointerCapture) {
+    Element.prototype.releasePointerCapture = () => {};
+  }
+  if (!Element.prototype.hasPointerCapture) {
+    Element.prototype.hasPointerCapture = () => false;
+  }
+}
+

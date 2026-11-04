@@ -1,15 +1,98 @@
-import React, { useState } from 'react';
-import { CardPicker } from './components/CardPicker';
+import React, { useState, useEffect } from 'react';
+import { CardStage } from './components/CardStage';
+import { ControlsPanel } from './components/ControlsPanel';
 import { useCardTemplates } from './hooks/useCardTemplates';
-import { useImageDimensions } from './hooks/useImageDimensions';
-import { FONTS, COLOR_SWATCHES } from './data/fonts';
-import type { CardTemplate } from './types/postcard';
-import { Sparkles, Image as ImageIcon } from 'lucide-react';
+import { FONTS } from './data/fonts';
+import { getTemplateOrientation } from './data/cards';
+import { DEFAULT_POSITION, getPresetCoordinates } from './lib/geometry';
+import type { CardTemplate, Position, PresetPosition, SignatureState } from './types/postcard';
+import type { StageDimensions } from './components/CardStage';
+import { Sparkles } from 'lucide-react';
 
 export const App: React.FC = () => {
   const templates = useCardTemplates();
   const [selectedCard, setSelectedCard] = useState<CardTemplate | null>(templates[0] ?? null);
-  const { width, height, orientation, isLoading } = useImageDimensions(selectedCard?.src);
+
+  useEffect(() => {
+    if (!selectedCard && templates.length > 0) {
+      setSelectedCard(templates[0]);
+    }
+  }, [templates, selectedCard]);
+
+  const [signature, setSignature] = useState<SignatureState>({
+    to: '',
+    from: '',
+    fontId: FONTS[0].id,
+    fontSizePct: 4.5,
+    color: '#1F1B16',
+    textShadow: true,
+    xPct: DEFAULT_POSITION.xPct,
+    yPct: DEFAULT_POSITION.yPct,
+  });
+
+  const [stageDimensions, setStageDimensions] = useState<StageDimensions>({
+    stageWidth: 600,
+    stageHeight: 800,
+    blockWidth: 160,
+    blockHeight: 60,
+    naturalWidth: 1200,
+    naturalHeight: 1600,
+  });
+
+  const handleSelectCard = (template: CardTemplate) => {
+    if (selectedCard?.id === template.id) return;
+
+    const currentOrientation = getTemplateOrientation(selectedCard);
+    const nextOrientation = getTemplateOrientation(template);
+
+    setSelectedCard(template);
+
+    // If orientation changed, reset position to DEFAULT_POSITION;
+    // Otherwise keep custom position and all input fields
+    if (currentOrientation !== nextOrientation) {
+      setSignature((prev) => ({
+        ...prev,
+        xPct: DEFAULT_POSITION.xPct,
+        yPct: DEFAULT_POSITION.yPct,
+      }));
+    }
+  };
+
+  const handleChangeSignature = (patch: Partial<SignatureState>) => {
+    setSignature((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handlePositionChange = (pos: Position) => {
+    setSignature((prev) => ({
+      ...prev,
+      xPct: Math.round(pos.xPct * 10) / 10,
+      yPct: Math.round(pos.yPct * 10) / 10,
+    }));
+  };
+
+  const handleApplyPreset = (preset: PresetPosition) => {
+    const newPos = getPresetCoordinates(
+      preset,
+      stageDimensions.blockWidth,
+      stageDimensions.blockHeight,
+      stageDimensions.stageWidth,
+      stageDimensions.stageHeight,
+      6
+    );
+    setSignature((prev) => ({
+      ...prev,
+      xPct: Math.round(newPos.xPct * 10) / 10,
+      yPct: Math.round(newPos.yPct * 10) / 10,
+    }));
+  };
+
+  const handleResetPosition = () => {
+    setSignature((prev) => ({
+      ...prev,
+      xPct: DEFAULT_POSITION.xPct,
+      yPct: DEFAULT_POSITION.yPct,
+    }));
+  };
 
   return (
     <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12">
@@ -23,130 +106,39 @@ export const App: React.FC = () => {
           Postcard Studio
         </h1>
         <p className="mt-2 text-sm text-[#1F1B16]/70 max-w-lg mx-auto">
-          Шаг 2: Каталог открыток, адаптивный холст и дизайн-система Warm Editorial
+          Создавайте и оформляйте персональные открытки с авторской типографикой
         </p>
       </header>
 
       {/* Main Studio Area */}
       <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-auto">
-        {/* Left Column: Card Gallery Picker */}
-        <section className="lg:col-span-5 bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[#1F1B16]/10">
-            <div>
-              <h2 className="text-lg font-serif font-medium text-[#1F1B16]">
-                Галерея открыток
-              </h2>
-              <p className="text-xs text-[#1F1B16]/60">
-                Автозагрузка из <code>src/assets/cards/</code>
-              </p>
-            </div>
-            <span className="text-xs bg-[#C56A4A]/10 text-[#C56A4A] px-2.5 py-1 rounded-full font-medium">
-              {templates.length} шаблона
-            </span>
-          </div>
-
-          <CardPicker
+        {/* Left Column: Full Controls Panel */}
+        <div className="lg:col-span-5">
+          <ControlsPanel
             templates={templates}
-            selectedId={selectedCard?.id ?? null}
-            onSelect={(template) => setSelectedCard(template)}
+            selectedCard={selectedCard}
+            onSelectCard={handleSelectCard}
+            signature={signature}
+            onChangeSignature={handleChangeSignature}
+            onApplyPreset={handleApplyPreset}
+            onResetPosition={handleResetPosition}
           />
-        </section>
+        </div>
 
-        {/* Right Column: Active Card Preview & Dimensions */}
-        <section className="lg:col-span-7 flex flex-col gap-6">
-          {/* Active Card Preview Canvas */}
-          <div className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col items-center">
-            <div className="w-full flex items-center justify-between pb-4 mb-4 border-b border-[#1F1B16]/10 text-xs">
-              <span className="font-serif font-medium text-sm text-[#1F1B16] flex items-center gap-1.5">
-                <ImageIcon className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-                {selectedCard?.name ?? 'Открытка не выбрана'}
-              </span>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-full bg-[#1F1B16]/5 font-mono text-[#1F1B16]/70">
-                  {width} × {height} px
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#C9A227]/15 text-[#917112] font-medium capitalize">
-                  {orientation === 'landscape' ? 'Альбомная' : orientation === 'portrait' ? 'Портретная' : 'Квадрат'}
-                </span>
-              </div>
-            </div>
-
-            {/* Canvas Container */}
-            <div className="relative w-full flex items-center justify-center p-4 bg-[#F7F2EA]/60 rounded-xl border border-[#1F1B16]/5 overflow-hidden">
-              {selectedCard ? (
-                <div
-                  className={`relative max-w-full max-h-[500px] shadow-[0_12px_28px_-6px_rgba(31,27,22,0.15)] rounded-lg overflow-hidden transition-all duration-300 ${
-                    isLoading ? 'opacity-50' : 'opacity-100'
-                  }`}
-                  style={{
-                    aspectRatio: `${width} / ${height}`,
-                  }}
-                >
-                  <img
-                    src={selectedCard.src}
-                    alt={selectedCard.name}
-                    className="w-full h-full object-contain pointer-events-none select-none"
-                  />
-                </div>
-              ) : (
-                <div className="py-20 text-xs text-[#1F1B16]/50">
-                  Выберите шаблон открытки в галерее слева
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Typography & Swatches Recap */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Cyrillic Fonts Preview */}
-            <div className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-4 shadow-sm">
-              <h3 className="text-xs font-serif font-semibold uppercase tracking-wider text-[#1F1B16]/70 mb-2">
-                Шрифты студии ({FONTS.length})
-              </h3>
-              <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                {FONTS.map((font) => (
-                  <div
-                    key={font.id}
-                    className="px-2.5 py-1 rounded bg-[#F7F2EA]/50 flex items-center justify-between text-xs"
-                  >
-                    <span className="text-[#1F1B16]/70 text-[11px]">{font.name}</span>
-                    <span style={{ fontFamily: font.fontFamily }} className="text-[#1F1B16] text-xs">
-                      С любовью
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Inks Palette */}
-            <div className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-4 shadow-sm">
-              <h3 className="text-xs font-serif font-semibold uppercase tracking-wider text-[#1F1B16]/70 mb-2">
-                Чернила подписи
-              </h3>
-              <div className="grid grid-cols-3 gap-2">
-                {COLOR_SWATCHES.map((swatch) => (
-                  <div
-                    key={swatch.id}
-                    className="flex flex-col items-center p-1.5 rounded bg-[#F7F2EA]/50 border border-black/5"
-                  >
-                    <span
-                      className="w-5 h-5 rounded-full shadow-sm border border-black/10 mb-1"
-                      style={{ backgroundColor: swatch.value }}
-                    />
-                    <span className="text-[10px] font-medium truncate max-w-full">
-                      {swatch.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Right Column: Active Card Preview Stage */}
+        <div className="lg:col-span-7 sticky top-8">
+          <CardStage
+            template={selectedCard}
+            signature={signature}
+            onPositionChange={handlePositionChange}
+            onStageDimensionsChange={setStageDimensions}
+          />
+        </div>
       </main>
 
       {/* Footer */}
-      <footer className="text-center py-6 text-xs text-[#1F1B16]/50">
-        Postcard Studio • Step 2: Gallery & Adaptive Canvas Complete
+      <footer className="text-center py-8 text-xs text-[#1F1B16]/50">
+        Postcard Studio • Редакционная студия открыток • Warm Editorial Design System
       </footer>
     </div>
   );

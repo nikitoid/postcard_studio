@@ -1,4 +1,4 @@
-import type { CardTemplate } from '../types/postcard';
+import type { CardOrientation, CardTemplate } from '../types/postcard';
 
 /**
  * Human-readable friendly titles for default studio templates.
@@ -8,6 +8,31 @@ export const CARD_LABELS: Record<string, string> = {
   'demo-02': 'Классика',
   'demo-03': 'Цветочный',
 };
+
+/**
+ * Known dimensions and orientation for pre-installed studio templates.
+ */
+export const KNOWN_CARD_DIMENSIONS: Record<
+  string,
+  { width: number; height: number; orientation: CardOrientation }
+> = {
+  'demo-01': { width: 1200, height: 1600, orientation: 'portrait' },
+  'demo-02': { width: 1200, height: 1600, orientation: 'portrait' },
+  'demo-03': { width: 1600, height: 1200, orientation: 'landscape' },
+};
+
+/**
+ * Resolves card orientation from template metadata or known dictionary.
+ */
+export function getTemplateOrientation(template: CardTemplate | null): CardOrientation {
+  if (!template) return 'portrait';
+  if (KNOWN_CARD_DIMENSIONS[template.id]) {
+    return KNOWN_CARD_DIMENSIONS[template.id].orientation;
+  }
+  if (template.id.includes('landscape') || template.src.includes('landscape')) return 'landscape';
+  if (template.id.includes('square') || template.src.includes('square')) return 'square';
+  return 'portrait';
+}
 
 /**
  * Extracts a clean card ID from a filename or path.
