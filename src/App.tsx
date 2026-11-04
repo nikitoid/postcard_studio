@@ -98,7 +98,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12 pb-28 sm:pb-32 lg:pb-12 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12 pb-28 sm:pb-32 lg:pb-12">
       {/* Toast notifications container */}
       <ToastProvider />
 
@@ -120,7 +120,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Studio Area: Responsive Desktop vs Mobile layout */}
-      <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-8 items-start my-auto">
+      <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-8">
         {/* Left Column (Desktop) / Second Section (Mobile): Controls Panel */}
         <div className="order-2 lg:order-1 w-full">
           <ControlsPanel
@@ -135,24 +135,26 @@ export const App: React.FC = () => {
         </div>
 
         {/* Right Column (Desktop) / First Section (Mobile): Active Card Stage & Desktop CTA */}
-        <div className="order-1 lg:order-2 w-full lg:sticky lg:top-8 flex flex-col gap-6">
-          <CardStage
-            stageRef={cardContainerRef}
-            template={selectedCard}
-            signature={signature}
-            onPositionChange={handlePositionChange}
-            onStageDimensionsChange={setStageDimensions}
-          />
-
-          {/* Desktop Export Button */}
-          <div className="hidden lg:block" data-testid="desktop-export-container">
-            <ExportButton
-              targetRef={cardContainerRef}
-              to={signature.to}
-              from={signature.from}
-              stageDimensions={stageDimensions}
-              templateName={selectedCard?.name}
+        <div className="order-1 lg:order-2 w-full">
+          <div className="lg:sticky lg:top-8 flex flex-col gap-6">
+            <CardStage
+              stageRef={cardContainerRef}
+              template={selectedCard}
+              signature={signature}
+              onPositionChange={handlePositionChange}
+              onStageDimensionsChange={setStageDimensions}
             />
+
+            {/* Desktop Export Button */}
+            <div className="hidden lg:block" data-testid="desktop-export-container">
+              <ExportButton
+                targetRef={cardContainerRef}
+                to={signature.to}
+                from={signature.from}
+                stageDimensions={stageDimensions}
+                templateName={selectedCard?.name}
+              />
+            </div>
           </div>
         </div>
       </main>
