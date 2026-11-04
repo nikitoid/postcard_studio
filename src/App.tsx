@@ -177,7 +177,7 @@ export const App: React.FC = () => {
 
       {/* Footer */}
       <footer className="text-center py-8 text-xs text-[#1F1B16]/50">
-        Postcard Studio • Редакционная студия открыток • Warm Editorial Design System
+        Postcard Studio • Редакционная студия открыток • {new Date().getFullYear()}
       </footer>
     </div>
   );
