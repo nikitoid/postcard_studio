@@ -1,0 +1,125 @@
+<svg width="1400" height="1400" viewBox="0 0 1400 1400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Pearl Cream Background Gradient -->
+    <linearGradient id="pearl-bg-08" x1="0" y1="0" x2="1400" y2="1400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCFAF6" />
+      <stop offset="50%" stop-color="#FAF7F2" />
+      <stop offset="100%" stop-color="#F2EBE0" />
+    </linearGradient>
+
+    <!-- Antique Gold Shimmer for Medallion -->
+    <linearGradient id="art-deco-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E4A8" />
+      <stop offset="50%" stop-color="#C9A227" />
+      <stop offset="100%" stop-color="#9C7918" />
+    </linearGradient>
+
+    <!-- Art Deco Corner Unit -->
+    <g id="art-deco-corner">
+      <!-- Outer Stepped Lines -->
+      <path d="M 0 140 H 40 V 100 H 70 V 70 H 100 V 40 H 140 V 0" fill="none" stroke="#C9A227" stroke-width="1.8" />
+      <!-- Secondary Inner Stepped Accent Line -->
+      <path d="M 16 140 H 52 V 104 H 82 V 74 H 104 V 52 H 140 V 16" fill="none" stroke="#1F1B16" stroke-width="0.9" stroke-opacity="0.35" />
+      <!-- Inner Third Gold Dashed Stepped Line -->
+      <path d="M 32 140 H 64 V 108 H 94 V 78 H 108 V 64 H 140 V 32" fill="none" stroke="#C9A227" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.75" />
+      
+      <!-- 45 Degree Diagonal Rays -->
+      <line x1="0" y1="0" x2="105" y2="105" stroke="#C9A227" stroke-width="1.5" stroke-opacity="0.75" />
+      <line x1="30" y1="0" x2="120" y2="90" stroke="#1F1B16" stroke-width="0.75" stroke-opacity="0.3" />
+      <line x1="0" y1="30" x2="90" y2="120" stroke="#1F1B16" stroke-width="0.75" stroke-opacity="0.3" />
+
+      <!-- Corner Diamond & Dot Accents -->
+      <polygon points="105,97 113,105 105,113 97,105" fill="#C56A4A" opacity="0.85" />
+      <circle cx="105" cy="105" r="2.5" fill="#C9A227" />
+      <circle cx="40" cy="40" r="3" fill="#C9A227" />
+      <circle cx="70" cy="70" r="2" fill="#1F1B16" opacity="0.5" />
+      <circle cx="140" cy="0" r="3" fill="#C9A227" />
+      <circle cx="0" cy="140" r="3" fill="#C9A227" />
+    </g>
+  </defs>
+
+  <!-- Pearl Canvas Base -->
+  <rect width="1400" height="1400" fill="url(#pearl-bg-08)" />
+
+  <!-- Outermost Fine Line -->
+  <rect x="50" y="50" width="1300" height="1300" fill="none" stroke="#1F1B16" stroke-width="1" stroke-opacity="0.3" />
+
+  <!-- Main Art Deco Gold Frame -->
+  <rect x="66" y="66" width="1268" height="1268" fill="none" stroke="#C9A227" stroke-width="2" stroke-opacity="0.85" />
+
+  <!-- Inner Dotted Frame -->
+  <rect x="80" y="80" width="1240" height="1240" fill="none" stroke="#C56A4A" stroke-width="0.85" stroke-dasharray="5 4" stroke-opacity="0.45" />
+
+  <!-- Innermost Fine Border -->
+  <rect x="94" y="94" width="1212" height="1212" fill="none" stroke="#1F1B16" stroke-width="0.6" stroke-opacity="0.25" />
+
+  <!-- Four Art Deco Geometric Corners -->
+  <g transform="translate(66, 66)">
+    <use href="#art-deco-corner" />
+  </g>
+  <g transform="translate(1334, 66) scale(-1, 1)">
+    <use href="#art-deco-corner" />
+  </g>
+  <g transform="translate(66, 1334) scale(1, -1)">
+    <use href="#art-deco-corner" />
+  </g>
+  <g transform="translate(1334, 1334) scale(-1, -1)">
+    <use href="#art-deco-corner" />
+  </g>
+
+  <!-- TOP ART DECO DIAMOND MEDALLION -->
+  <g transform="translate(700, 210)">
+    <!-- Outer Concentric Diamonds -->
+    <polygon points="0,-72 72,0 0,72 -72,0" fill="none" stroke="#C9A227" stroke-width="2" stroke-opacity="0.85" />
+    <polygon points="0,-60 60,0 0,60 -60,0" fill="none" stroke="#1F1B16" stroke-width="0.9" stroke-opacity="0.35" />
+    <polygon points="0,-48 48,0 0,48 -48,0" fill="none" stroke="#C56A4A" stroke-width="1" stroke-dasharray="3 2" stroke-opacity="0.75" />
+    <polygon points="0,-24 24,0 0,24 -24,0" fill="url(#art-deco-gold)" />
+
+    <!-- Center Accent Dot -->
+    <circle cx="0" cy="0" r="3.5" fill="#FAF7F2" />
+    <circle cx="0" cy="0" r="1.5" fill="#1F1B16" />
+
+    <!-- Diamond Finials / Rays -->
+    <g stroke="#C9A227" stroke-width="1.2" stroke-linecap="round">
+      <line x1="0" y1="-72" x2="0" y2="-94" />
+      <line x1="0" y1="72" x2="0" y2="94" />
+      <line x1="-72" y1="0" x2="-94" y2="0" />
+      <line x1="72" y1="0" x2="94" y2="0" />
+    </g>
+    <!-- Ray Accent Spheres -->
+    <circle cx="0" cy="-98" r="3" fill="#C56A4A" />
+    <circle cx="0" cy="98" r="3" fill="#C56A4A" />
+    <circle cx="-98" cy="0" r="3" fill="#C56A4A" />
+    <circle cx="98" cy="0" r="3" fill="#C56A4A" />
+
+    <!-- Flanking Wing Lines -->
+    <g stroke="#C9A227" stroke-width="1" stroke-opacity="0.6">
+      <line x1="-106" y1="0" x2="-220" y2="0" />
+      <line x1="106" y1="0" x2="220" y2="0" />
+      <!-- Stepped Horizontal Wing Accents -->
+      <polyline points="-120,-10 -150,-10 -150,0" fill="none" />
+      <polyline points="120,-10 150,-10 150,0" fill="none" />
+      <polyline points="-120,10 -150,10 -150,0" fill="none" />
+      <polyline points="120,10 150,10 150,0" fill="none" />
+      <circle cx="-220" cy="0" r="2.5" fill="#C9A227" />
+      <circle cx="220" cy="0" r="2.5" fill="#C9A227" />
+    </g>
+
+    <!-- Art Deco Header Inscription -->
+    <text x="0" y="125" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="6" fill="#1F1B16" fill-opacity="0.5" text-anchor="middle">
+      GÉOMÉTRIE D'OR • ATELIER ROYALE
+    </text>
+  </g>
+
+  <!-- Large, pristine writing canvas (x: 200..1200, y: 360..1250) is completely clear -->
+
+  <!-- Subtle Bottom Art Deco Seal -->
+  <g transform="translate(700, 1315)">
+    <polygon points="0,-8 8,0 0,8 -8,0" fill="#C9A227" opacity="0.8" />
+    <circle cx="0" cy="0" r="1.5" fill="#FAF7F2" />
+    <line x1="-120" y1="0" x2="-20" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.5" />
+    <line x1="20" y1="0" x2="120" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.5" />
+    <circle cx="-120" cy="0" r="2" fill="#C56A4A" opacity="0.7" />
+    <circle cx="120" cy="0" r="2" fill="#C56A4A" opacity="0.7" />
+  </g>
+</svg>

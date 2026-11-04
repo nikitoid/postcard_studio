@@ -1,0 +1,148 @@
+<svg width="1200" height="1600" viewBox="0 0 1200 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad-04" x1="0" y1="0" x2="1200" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9F5" />
+      <stop offset="45%" stop-color="#F7F2EA" />
+      <stop offset="100%" stop-color="#EFE6D8" />
+    </linearGradient>
+
+    <!-- Arch Soft Terracotta Fill -->
+    <linearGradient id="arch-fill" x1="600" y1="200" x2="600" y2="1520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E29D82" stop-opacity="0.22" />
+      <stop offset="40%" stop-color="#C56A4A" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#F7F2EA" stop-opacity="0.04" />
+    </linearGradient>
+
+    <!-- Sun Halo Gradient -->
+    <radialGradient id="sun-halo" cx="600" cy="270" r="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#C56A4A" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Olive Leaf Definition -->
+    <path id="olive-leaf" d="M0 0 C 10 -22, 28 -22, 38 0 C 28 22, 10 22, 0 0 Z" fill="#6E8576" fill-opacity="0.8" />
+    <path id="olive-leaf-terracotta" d="M0 0 C 8 -18, 24 -18, 32 0 C 24 18, 8 18, 0 0 Z" fill="#C56A4A" fill-opacity="0.65" />
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="1600" fill="url(#bg-grad-04)" />
+
+  <!-- Outer Architectural Framing -->
+  <rect x="56" y="56" width="1088" height="1488" rx="4" fill="none" stroke="#C56A4A" stroke-width="1.5" stroke-opacity="0.45" />
+  <rect x="72" y="72" width="1056" height="1456" fill="none" stroke="#C9A227" stroke-width="0.85" stroke-dasharray="6 4" stroke-opacity="0.55" />
+
+  <!-- Corner Boiserie Details -->
+  <g stroke="#C56A4A" stroke-width="1.2" stroke-opacity="0.6" fill="none">
+    <path d="M46 72 H72 V46" />
+    <circle cx="72" cy="72" r="3" fill="#C9A227" stroke="none" />
+    <path d="M1154 72 H1128 V46" />
+    <circle cx="1128" cy="72" r="3" fill="#C9A227" stroke="none" />
+    <path d="M46 1528 H72 V1554" />
+    <circle cx="72" cy="1528" r="3" fill="#C9A227" stroke="none" />
+    <path d="M1154 1528 H1128 V1554" />
+    <circle cx="1128" cy="1528" r="3" fill="#C9A227" stroke="none" />
+  </g>
+
+  <!-- Offset Secondary Arch (Antique Gold Offset Outline) -->
+  <!-- Shifted slightly right and up for editorial modernism -->
+  <path d="M 282 1500 V 550 A 330 330 0 0 1 942 550 V 1500" 
+        fill="none" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="8 6" stroke-opacity="0.65" />
+
+  <!-- Primary Architectural Arch Body -->
+  <path d="M 270 1510 V 560 A 330 330 0 0 1 930 560 V 1510 Z" 
+        fill="url(#arch-fill)" stroke="#C56A4A" stroke-width="2" stroke-opacity="0.75" />
+
+  <!-- Inner Delicate Concentric Arch Line -->
+  <path d="M 294 1500 V 564 A 306 306 0 0 1 906 564 V 1500" 
+        fill="none" stroke="#C56A4A" stroke-width="0.9" stroke-opacity="0.35" />
+
+  <!-- Radial Sun Halo Above Arch Apex -->
+  <circle cx="600" cy="270" r="140" fill="url(#sun-halo)" />
+
+  <!-- Stylized Mediterranean Sun Motif -->
+  <g transform="translate(600, 270)">
+    <!-- Sun Core Disc -->
+    <circle cx="0" cy="0" r="42" fill="#FAF6F0" stroke="#C9A227" stroke-width="2" />
+    <circle cx="0" cy="0" r="34" fill="#C56A4A" fill-opacity="0.15" />
+    <circle cx="0" cy="0" r="5" fill="#C56A4A" />
+
+    <!-- Delicate Radial Sun Rays -->
+    <g stroke="#C9A227" stroke-width="1.5" stroke-linecap="round">
+      <line x1="0" y1="-52" x2="0" y2="-68" />
+      <line x1="0" y1="52" x2="0" y2="68" />
+      <line x1="-52" y1="0" x2="-68" y2="0" />
+      <line x1="52" y1="0" x2="68" y2="0" />
+      <line x1="-37" y1="-37" x2="-49" y2="-49" stroke-width="1.2" />
+      <line x1="37" y1="-37" x2="49" y2="-49" stroke-width="1.2" />
+      <line x1="-37" y1="37" x2="-49" y2="49" stroke-width="1.2" />
+      <line x1="37" y1="37" x2="49" y2="49" stroke-width="1.2" />
+    </g>
+
+    <!-- Ray End Accent Dots -->
+    <circle cx="0" cy="-76" r="2" fill="#C56A4A" />
+    <circle cx="0" cy="76" r="2" fill="#C56A4A" />
+    <circle cx="-76" cy="0" r="2" fill="#C56A4A" />
+    <circle cx="76" cy="0" r="2" fill="#C56A4A" />
+  </g>
+
+  <!-- Curving Olive Branches Flowing Over the Arch -->
+  <g>
+    <!-- Left Olive Branch Stem -->
+    <path d="M 600 230 C 520 220, 430 240, 360 300 C 310 345, 280 410, 275 490" 
+          fill="none" stroke="#6E8576" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8" />
+    
+    <!-- Left Leaves -->
+    <g transform="translate(540, 222) rotate(-165)"><use href="#olive-leaf" /></g>
+    <g transform="translate(480, 235) rotate(-145)"><use href="#olive-leaf-terracotta" transform="scale(0.85)" /></g>
+    <g transform="translate(430, 260) rotate(-130)"><use href="#olive-leaf" transform="scale(0.9)" /></g>
+    <g transform="translate(385, 305) rotate(-110)"><use href="#olive-leaf-terracotta" /></g>
+    <g transform="translate(345, 360) rotate(-90)"><use href="#olive-leaf" transform="scale(0.85)" /></g>
+    <g transform="translate(315, 420) rotate(-75)"><use href="#olive-leaf-terracotta" transform="scale(0.8)" /></g>
+    <g transform="translate(290, 480) rotate(-60)"><use href="#olive-leaf" transform="scale(0.75)" /></g>
+
+    <!-- Left Olive Berries (Golden & Terracotta) -->
+    <circle cx="505" cy="245" r="3.5" fill="#C9A227" />
+    <circle cx="410" cy="285" r="3.5" fill="#C56A4A" />
+    <circle cx="330" cy="385" r="3.5" fill="#C9A227" />
+
+    <!-- Right Olive Branch Stem -->
+    <path d="M 600 230 C 680 220, 770 240, 840 300 C 890 345, 920 410, 925 490" 
+          fill="none" stroke="#6E8576" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8" />
+
+    <!-- Right Leaves -->
+    <g transform="translate(540, 222) scale(-1, 1) rotate(-165)"><use href="#olive-leaf" /></g>
+    <g transform="translate(480, 235) scale(-1, 1) rotate(-145)"><use href="#olive-leaf-terracotta" transform="scale(0.85)" /></g>
+    <g transform="translate(430, 260) scale(-1, 1) rotate(-130)"><use href="#olive-leaf" transform="scale(0.9)" /></g>
+    <g transform="translate(385, 305) scale(-1, 1) rotate(-110)"><use href="#olive-leaf-terracotta" /></g>
+    <g transform="translate(345, 360) scale(-1, 1) rotate(-90)"><use href="#olive-leaf" transform="scale(0.85)" /></g>
+    <g transform="translate(315, 420) scale(-1, 1) rotate(-75)"><use href="#olive-leaf-terracotta" transform="scale(0.8)" /></g>
+    <g transform="translate(290, 480) scale(-1, 1) rotate(-60)"><use href="#olive-leaf" transform="scale(0.75)" /></g>
+
+    <!-- Right Olive Berries -->
+    <circle cx="695" cy="245" r="3.5" fill="#C9A227" />
+    <circle cx="790" cy="285" r="3.5" fill="#C56A4A" />
+    <circle cx="870" cy="385" r="3.5" fill="#C9A227" />
+  </g>
+
+  <!-- Editorial Top Inscription -->
+  <g transform="translate(600, 420)">
+    <line x1="-100" y1="0" x2="-25" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.6" />
+    <circle cx="0" cy="0" r="3" fill="#C56A4A" />
+    <line x1="25" y1="0" x2="100" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.6" />
+    <text x="0" y="24" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="4" fill="#1F1B16" fill-opacity="0.5" text-anchor="middle">
+      VILLA MEDITERRANEA • N° 04
+    </text>
+  </g>
+
+  <!-- Quiet, expansive writing area remains completely clear from y=480 down to y=1440 -->
+
+  <!-- Subtle Minimalist Base Accent -->
+  <g transform="translate(600, 1490)">
+    <line x1="-80" y1="0" x2="80" y2="0" stroke="#C56A4A" stroke-width="1" stroke-opacity="0.3" />
+    <circle cx="0" cy="0" r="2.5" fill="#C9A227" />
+    <circle cx="-40" cy="0" r="1.5" fill="#C56A4A" opacity="0.6" />
+    <circle cx="40" cy="0" r="1.5" fill="#C56A4A" opacity="0.6" />
+  </g>
+</svg>

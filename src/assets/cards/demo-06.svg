@@ -1,0 +1,155 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Vintage Aged Paper Gradient -->
+    <linearGradient id="paper-grad-06" x1="0" y1="0" x2="1600" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF5EC" />
+      <stop offset="50%" stop-color="#F4EFE6" />
+      <stop offset="100%" stop-color="#EAE2D3" />
+    </linearGradient>
+
+    <!-- Stamp Terracotta Infill Gradient -->
+    <linearGradient id="stamp-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D47756" />
+      <stop offset="100%" stop-color="#B35839" />
+    </linearGradient>
+
+    <!-- Airmail Border Pattern Definition -->
+    <pattern id="airmail-pattern" width="60" height="20" patternUnits="userSpaceOnUse">
+      <polygon points="0,0 20,0 10,20 0,20" fill="#C56A4A" opacity="0.6" />
+      <polygon points="30,0 50,0 40,20 30,20" fill="#1F1B16" opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <!-- Base Paper Texture -->
+  <rect width="1600" height="1200" fill="url(#paper-grad-06)" />
+
+  <!-- Outer Fine Border -->
+  <rect x="40" y="40" width="1520" height="1120" rx="2" fill="none" stroke="#1F1B16" stroke-width="1.2" stroke-opacity="0.35" />
+  
+  <!-- Subtle Inset Dashed Border -->
+  <rect x="52" y="52" width="1496" height="1096" fill="none" stroke="#C56A4A" stroke-width="0.8" stroke-dasharray="6 4" stroke-opacity="0.4" />
+
+  <!-- Corner Flourish Brackets -->
+  <g stroke="#1F1B16" stroke-width="1.2" stroke-opacity="0.5" fill="none">
+    <path d="M 40 70 H 70 V 40" />
+    <path d="M 1560 70 H 1530 V 40" />
+    <path d="M 40 1130 H 70 V 1160" />
+    <path d="M 1560 1130 H 1530 V 1160" />
+    <circle cx="70" cy="70" r="2.5" fill="#C56A4A" stroke="none" />
+    <circle cx="1530" cy="70" r="2.5" fill="#C56A4A" stroke="none" />
+    <circle cx="70" cy="1130" r="2.5" fill="#C56A4A" stroke="none" />
+    <circle cx="1530" cy="1130" r="2.5" fill="#C56A4A" stroke="none" />
+  </g>
+
+  <!-- TOP HEADER: Classic French Carte Postale Calligraphy -->
+  <g transform="translate(420, 140)">
+    <!-- Main Title -->
+    <text x="0" y="0" font-family="'Playfair Display', Georgia, serif" font-size="34" font-weight="700" letter-spacing="12" fill="#1F1B16" fill-opacity="0.82" text-anchor="middle">
+      CARTE POSTALE
+    </text>
+
+    <!-- Calligraphic Underline Filigree -->
+    <path d="M -220 20 C -120 15, -40 28, 0 18 C 40 28, 120 15, 220 20" 
+          stroke="#C56A4A" stroke-width="1.5" stroke-opacity="0.75" fill="none" stroke-linecap="round" />
+    <circle cx="0" cy="18" r="3" fill="#C9A227" />
+    <circle cx="-220" cy="20" r="2" fill="#C56A4A" />
+    <circle cx="220" cy="20" r="2" fill="#C56A4A" />
+
+    <!-- Vintage Note Subtext -->
+    <text x="0" y="44" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="12" letter-spacing="2" fill="#1F1B16" fill-opacity="0.5" text-anchor="middle">
+      (Tous les pays d'Europe acceptent la correspondance au recto)
+    </text>
+
+    <!-- Sub-headers for Left & Right sections -->
+    <text x="-220" y="80" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#1F1B16" fill-opacity="0.45" text-anchor="middle">
+      CORRESPONDANCE
+    </text>
+    <text x="220" y="80" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#1F1B16" fill-opacity="0.45" text-anchor="middle">
+      ADRESSE DU DESTINATAIRE
+    </text>
+  </g>
+
+  <!-- VINTAGE POSTAL STAMP (Top-Right) -->
+  <g transform="translate(1330, 95)">
+    <!-- Stamp Base with Perforated Shadow Effect -->
+    <rect x="-90" y="0" width="180" height="220" rx="3" fill="#F4EFE6" stroke="#1F1B16" stroke-width="0.8" stroke-dasharray="4 3" stroke-opacity="0.4" />
+
+    <!-- Stamp Body (Terracotta Fill) -->
+    <rect x="-82" y="8" width="164" height="204" rx="2" fill="url(#stamp-grad)" />
+
+    <!-- Inner Stamp Engraved Frame -->
+    <rect x="-74" y="16" width="148" height="188" fill="none" stroke="#FAF5EC" stroke-width="1.2" stroke-opacity="0.85" />
+    <rect x="-70" y="20" width="140" height="180" fill="none" stroke="#FAF5EC" stroke-width="0.6" stroke-dasharray="3 2" stroke-opacity="0.6" />
+
+    <!-- Stamp Vignette Motif (Postal Swallow in Flight) -->
+    <g transform="translate(0, 95)">
+      <!-- Stylized Bird Wings -->
+      <path d="M 0 10 C -15 -15, -45 -18, -50 -5 C -35 5, -15 8, 0 18 C 15 8, 35 5, 50 -5 C 45 -18, 15 -15, 0 10 Z" fill="#FAF5EC" fill-opacity="0.9" />
+      <!-- Tail Feathers -->
+      <path d="M 0 18 L -12 42 L -3 32 L 0 38 L 3 32 L 12 42 Z" fill="#FAF5EC" fill-opacity="0.9" />
+      <!-- Olive branch in beak -->
+      <path d="M 0 6 Q -8 -2 -14 -4" stroke="#FAF5EC" stroke-width="1" fill="none" />
+      <circle cx="-14" cy="-4" r="2" fill="#C9A227" />
+    </g>
+
+    <!-- Stamp Typography -->
+    <text x="0" y="44" font-family="'Playfair Display', Georgia, serif" font-size="12" font-weight="700" letter-spacing="4" fill="#FAF5EC" text-anchor="middle">
+      RÉPUBLIQUE
+    </text>
+    <text x="0" y="60" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="#FAF5EC" fill-opacity="0.8" text-anchor="middle">
+      FRANÇAISE
+    </text>
+
+    <text x="0" y="185" font-family="'Playfair Display', Georgia, serif" font-size="18" font-weight="700" letter-spacing="2" fill="#FAF5EC" text-anchor="middle">
+      25<tspan font-size="10">c</tspan>
+    </text>
+    <text x="0" y="198" font-family="'Inter', sans-serif" font-size="7" font-weight="600" letter-spacing="2" fill="#FAF5EC" fill-opacity="0.8" text-anchor="middle">
+      POSTES
+    </text>
+  </g>
+
+  <!-- POSTAL CANCELLATION STAMP & WAVES -->
+  <!-- Circular Date Stamp -->
+  <g transform="translate(1260, 210)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#1F1B16" stroke-width="1.5" stroke-opacity="0.55" />
+    <circle cx="0" cy="0" r="58" fill="none" stroke="#1F1B16" stroke-width="0.8" stroke-dasharray="3 2" stroke-opacity="0.4" />
+    
+    <text x="0" y="-32" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="#1F1B16" fill-opacity="0.6" text-anchor="middle">
+      PARIS R.P.
+    </text>
+    <text x="0" y="4" font-family="'Inter', sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#1F1B16" fill-opacity="0.6" text-anchor="middle">
+      15 - X - 26
+    </text>
+    <text x="0" y="38" font-family="'Inter', sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="#1F1B16" fill-opacity="0.6" text-anchor="middle">
+      ★ POSTES ★
+    </text>
+
+    <!-- Wavy Postmark Cancellation Lines across stamp -->
+    <path d="M 50 -20 Q 90 -35 130 -20 T 210 -20 T 290 -20" stroke="#1F1B16" stroke-width="1.8" stroke-opacity="0.45" fill="none" />
+    <path d="M 50 0 Q 90 -15 130 0 T 210 0 T 290 0" stroke="#1F1B16" stroke-width="1.8" stroke-opacity="0.45" fill="none" />
+    <path d="M 50 20 Q 90 5 130 20 T 210 20 T 290 20" stroke="#1F1B16" stroke-width="1.8" stroke-opacity="0.45" fill="none" />
+  </g>
+
+  <!-- CENTRAL DIVIDER: Fine Vertical Line -->
+  <g transform="translate(800, 270)">
+    <line x1="0" y1="0" x2="0" y2="820" stroke="#1F1B16" stroke-width="1" stroke-opacity="0.25" />
+    <!-- Center lozenge ornament -->
+    <polygon points="0,400 4,406 0,412 -4,406" fill="#C56A4A" opacity="0.6" />
+    <circle cx="0" cy="406" r="1.5" fill="#C9A227" />
+  </g>
+
+  <!-- RIGHT ADDRESS GUIDELINE RULES -->
+  <g stroke="#1F1B16" stroke-width="0.8" stroke-dasharray="4 4" stroke-opacity="0.25">
+    <line x1="880" y1="520" x2="1480" y2="520" />
+    <line x1="880" y1="640" x2="1480" y2="640" />
+    <line x1="880" y1="760" x2="1480" y2="760" />
+    <line x1="880" y1="880" x2="1480" y2="880" />
+  </g>
+
+  <!-- Left Correspondence Area (x: 100..750, y: 260..1080) is 100% clean & open for user signature -->
+
+  <!-- Subtle Bottom Brand Monogram -->
+  <text x="800" y="1125" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="10" letter-spacing="3" fill="#1F1B16" fill-opacity="0.35" text-anchor="middle">
+    Atelier Typographique • Édition Limitée N° 06
+  </text>
+</svg>

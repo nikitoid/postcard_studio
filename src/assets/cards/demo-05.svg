@@ -1,0 +1,153 @@
+<svg width="1200" height="1600" viewBox="0 0 1200 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Deep Velvet Midnight Graphite Gradient -->
+    <linearGradient id="night-bg-05" x1="0" y1="0" x2="1200" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24201B" />
+      <stop offset="40%" stop-color="#1B1713" />
+      <stop offset="100%" stop-color="#110F0D" />
+    </linearGradient>
+
+    <!-- Celestial Moon Glow -->
+    <radialGradient id="moon-glow" cx="600" cy="240" r="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.30" />
+      <stop offset="45%" stop-color="#DFC062" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gold Gradient for Moon & Stars -->
+    <linearGradient id="gold-shimmer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E4A8" />
+      <stop offset="50%" stop-color="#C9A227" />
+      <stop offset="100%" stop-color="#9C7918" />
+    </linearGradient>
+
+    <!-- Four-Pointed Star Symbol -->
+    <g id="sparkle-star">
+      <path d="M 0 -16 Q 0 0 -16 0 Q 0 0 0 16 Q 0 0 16 0 Q 0 0 0 -16 Z" fill="url(#gold-shimmer)" />
+      <circle cx="0" cy="0" r="1.5" fill="#FFFFFF" />
+    </g>
+
+    <!-- Micro Star Symbol -->
+    <g id="sparkle-micro">
+      <path d="M 0 -8 Q 0 0 -8 0 Q 0 0 0 8 Q 0 0 8 0 Q 0 0 0 -8 Z" fill="#DFC062" fill-opacity="0.9" />
+    </g>
+
+    <!-- Celestial Geometric Corner -->
+    <g id="celestial-corner">
+      <path d="M 0 54 H 54 V 0" fill="none" stroke="#C9A227" stroke-width="1.5" />
+      <path d="M 12 54 H 54 V 12" fill="none" stroke="#DFC062" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.7" />
+      <circle cx="0" cy="0" r="3" fill="#C9A227" />
+      <circle cx="54" cy="54" r="2" fill="#DFC062" />
+      <line x1="0" y1="0" x2="28" y2="28" stroke="#C9A227" stroke-width="1" stroke-opacity="0.6" />
+      <polygon points="28,24 32,28 28,32 24,28" fill="#C9A227" />
+    </g>
+  </defs>
+
+  <!-- Deep Night Velvet Background -->
+  <rect width="1200" height="1600" fill="url(#night-bg-05)" />
+
+  <!-- Outer Double Gold Borders -->
+  <rect x="60" y="60" width="1080" height="1480" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-opacity="0.85" />
+  <rect x="76" y="76" width="1048" height="1448" fill="none" stroke="#DFC062" stroke-width="0.8" stroke-dasharray="6 4" stroke-opacity="0.45" />
+
+  <!-- Four Precision Geometric Corners -->
+  <g transform="translate(60, 60)">
+    <use href="#celestial-corner" />
+  </g>
+  <g transform="translate(1140, 60) scale(-1, 1)">
+    <use href="#celestial-corner" />
+  </g>
+  <g transform="translate(60, 1540) scale(1, -1)">
+    <use href="#celestial-corner" />
+  </g>
+  <g transform="translate(1140, 1540) scale(-1, -1)">
+    <use href="#celestial-corner" />
+  </g>
+
+  <!-- Subtle Radial Nebula / Lunar Aura -->
+  <circle cx="600" cy="240" r="160" fill="url(#moon-glow)" />
+
+  <!-- Golden Crescent Moon -->
+  <g transform="translate(600, 240)">
+    <!-- Crescent Moon Path -->
+    <path d="M 0 -58 A 58 58 0 1 0 54 30 A 46 46 0 1 1 0 -58 Z" fill="url(#gold-shimmer)" />
+    <!-- Fine inner engraved filigree line -->
+    <path d="M 0 -48 A 48 48 0 1 0 44 24 A 38 38 0 1 1 0 -48 Z" fill="none" stroke="#FAF2D2" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6" />
+
+    <!-- Central North Star in Moon Cradle -->
+    <g transform="translate(18, -12) scale(1.1)">
+      <use href="#sparkle-star" />
+    </g>
+  </g>
+
+  <!-- Constellations & Celestial Lines -->
+  <!-- Left Constellation (Ursa / Cassiopeia Inspired Lines) -->
+  <g stroke="#DFC062" stroke-width="0.85" stroke-opacity="0.6" fill="none">
+    <polyline points="180,180 260,220 330,190 400,260 480,240" />
+    <line x1="260" y1="220" x2="270" y2="310" stroke-dasharray="4 3" stroke-opacity="0.4" />
+  </g>
+  <!-- Left Constellation Nodes -->
+  <circle cx="180" cy="180" r="3.5" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="260" cy="220" r="4" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="330" cy="190" r="3" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="400" cy="260" r="4" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="480" cy="240" r="3.5" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="270" cy="310" r="2.5" fill="#C9A227" />
+
+  <!-- Right Constellation -->
+  <g stroke="#DFC062" stroke-width="0.85" stroke-opacity="0.6" fill="none">
+    <polyline points="720,240 800,200 870,230 940,170 1020,210" />
+    <line x1="870" y1="230" x2="890" y2="310" stroke-dasharray="4 3" stroke-opacity="0.4" />
+  </g>
+  <!-- Right Constellation Nodes -->
+  <circle cx="720" cy="240" r="3.5" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="800" cy="200" r="3" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="870" cy="230" r="4" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="940" cy="170" r="4.5" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="1020" cy="210" r="3" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5" />
+  <circle cx="890" cy="310" r="2.5" fill="#C9A227" />
+
+  <!-- Scatter of Golden & White Sparkle Stars -->
+  <g transform="translate(190, 290)"><use href="#sparkle-star" transform="scale(0.85)" /></g>
+  <g transform="translate(360, 140)"><use href="#sparkle-micro" /></g>
+  <g transform="translate(490, 160)"><use href="#sparkle-star" transform="scale(0.7)" /></g>
+  <g transform="translate(710, 150)"><use href="#sparkle-micro" transform="scale(1.2)" /></g>
+  <g transform="translate(820, 280)"><use href="#sparkle-micro" /></g>
+  <g transform="translate(980, 290)"><use href="#sparkle-star" transform="scale(0.8)" /></g>
+  <g transform="translate(1040, 140)"><use href="#sparkle-micro" /></g>
+  <g transform="translate(600, 110)"><use href="#sparkle-micro" transform="scale(1.1)" /></g>
+
+  <!-- Subtle Stardust Dots -->
+  <g fill="#DFC062" opacity="0.6">
+    <circle cx="140" cy="240" r="1.5" />
+    <circle cx="220" cy="130" r="1.2" />
+    <circle cx="310" cy="270" r="1" />
+    <circle cx="440" cy="200" r="1.5" />
+    <circle cx="540" cy="180" r="1.2" />
+    <circle cx="660" cy="170" r="1.2" />
+    <circle cx="760" cy="280" r="1" />
+    <circle cx="840" cy="150" r="1.5" />
+    <circle cx="910" cy="270" r="1.2" />
+    <circle cx="1000" cy="250" r="1" />
+    <circle cx="1060" cy="210" r="1.4" />
+  </g>
+
+  <!-- Celestial Title Banner -->
+  <g transform="translate(600, 370)">
+    <line x1="-120" y1="0" x2="-25" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.6" />
+    <polygon points="0,-4 4,0 0,4 -4,0" fill="#DFC062" />
+    <line x1="25" y1="0" x2="120" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.6" />
+    <text x="0" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="5" fill="#DFC062" fill-opacity="0.85" text-anchor="middle">
+      NOCTURNE • ÉDITION CÉLESTE
+    </text>
+  </g>
+
+  <!-- Clear velvety night canvas for signature from y=450 to y=1450 -->
+
+  <!-- Subtle Base Star Flourish -->
+  <g transform="translate(600, 1490)">
+    <line x1="-80" y1="0" x2="-15" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.4" />
+    <polygon points="0,-3 3,0 0,3 -3,0" fill="#C9A227" opacity="0.7" />
+    <line x1="15" y1="0" x2="80" y2="0" stroke="#C9A227" stroke-width="0.8" stroke-opacity="0.4" />
+  </g>
+</svg>

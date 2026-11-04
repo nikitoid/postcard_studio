@@ -7,6 +7,11 @@ export const CARD_LABELS: Record<string, string> = {
   'demo-01': 'Минимализм',
   'demo-02': 'Классика',
   'demo-03': 'Цветочный',
+  'demo-04': 'Терракотовая арка',
+  'demo-05': 'Звёздная ночь',
+  'demo-06': 'Почтовая винтажная',
+  'demo-07': 'Акварельный рассвет',
+  'demo-08': 'Золотая геометрия',
 };
 
 /**
@@ -19,6 +24,11 @@ export const KNOWN_CARD_DIMENSIONS: Record<
   'demo-01': { width: 1200, height: 1600, orientation: 'portrait' },
   'demo-02': { width: 1200, height: 1600, orientation: 'portrait' },
   'demo-03': { width: 1600, height: 1200, orientation: 'landscape' },
+  'demo-04': { width: 1200, height: 1600, orientation: 'portrait' },
+  'demo-05': { width: 1200, height: 1600, orientation: 'portrait' },
+  'demo-06': { width: 1600, height: 1200, orientation: 'landscape' },
+  'demo-07': { width: 1600, height: 1200, orientation: 'landscape' },
+  'demo-08': { width: 1400, height: 1400, orientation: 'square' },
 };
 
 /**
