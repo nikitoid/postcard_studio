@@ -9,7 +9,6 @@ import { getTemplateOrientation } from './data/cards';
 import { DEFAULT_POSITION, getPresetCoordinates } from './lib/geometry';
 import type { CardTemplate, Position, PresetPosition, SignatureState } from './types/postcard';
 import type { StageDimensions } from './components/CardStage';
-import { Sparkles } from 'lucide-react';
 
 export const App: React.FC = () => {
   const templates = useCardTemplates();
@@ -104,15 +103,11 @@ export const App: React.FC = () => {
 
       {/* Header */}
       <header className="max-w-6xl mx-auto w-full text-center py-6 sm:py-8">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#C56A4A]/10 via-[#C9A227]/15 to-[#C56A4A]/10 border border-[#C9A227]/30 text-[#C56A4A] text-xs font-semibold tracking-widest uppercase mb-3 shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#C9A227]" aria-hidden="true" />
-          <span className="text-[#1F1B16]/80 font-medium">Boutique Stationery Studio</span>
-        </div>
         <h1
           className="text-4xl sm:text-5xl font-serif text-[#1F1B16] tracking-tight"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
-          Postcard Studio
+          Студия открыток
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#1F1B16]/70 max-w-lg mx-auto font-sans leading-relaxed">
           Создавайте и оформляйте персональные открытки с авторской кириллической типографикой
@@ -178,7 +173,7 @@ export const App: React.FC = () => {
 
       {/* Footer */}
       <footer className="text-center py-8 text-xs text-[#1F1B16]/50">
-        Postcard Studio • Редакционная студия открыток • {new Date().getFullYear()}
+        Студия открыток • Авторская полиграфия • {new Date().getFullYear()}
       </footer>
     </div>
   );
