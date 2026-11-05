@@ -171,6 +171,7 @@ export const App: React.FC = () => {
             from={signature.from}
             stageDimensions={stageDimensions}
             templateName={selectedCard?.name}
+            showShare={true}
           />
         </div>
       </div>

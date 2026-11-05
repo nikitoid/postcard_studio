@@ -185,5 +185,11 @@ postcard_studio-web/
   - Фильтрация сервисных рамок и подсказок через `data-export-ignore="true"`.
   - Реализованы компоненты `ToastProvider.tsx` (Sonner в палитре Warm Editorial) и `ExportButton.tsx` (валидация подписи, состояние загрузки, уведомления об успехе и ошибках, скачивание и поддержка Web Share API).
   - Проведена финальная полировка UI/UX по чек-листу UI UX Pro Max: адаптивная сетка (Desktop `lg:grid-cols-[400px_1fr]` с `sticky top-8` сценой и Mobile со `sticky bottom-0 z-30` баром), семантика, отсутствие CLS и горизонтального скролла, уважение к `prefers-reduced-motion`.
-  - Написаны быстрые юнит- и интеграционные тесты экспорта `src/components/__tests__/ExportPostcard.test.tsx` (57/57 тестов проходят).
+  - Кроссплатформенный мобильный шеринг (Web Share API):
+    - Синхронная конвертация `dataUrlToFile` без асинхронного `fetch` для сохранения контекста `Transient Activation` в iOS Safari.
+    - Проверка поддержки передачи файлов через `canSharePostcardFiles()`.
+    - Разделение на чистый рендерер `generatePostcardDataUrl()`, скачивание `exportPostcardToPng()` и нативный шеринг `sharePostcard()`.
+    - Безопасная обработка закрытия системного меню `AbortError` без ложных уведомлений об ошибках.
+    - Адаптивный ряд кнопок «Скачать» и «Поделиться» (высота 48px, тактильный отклик, полная доступность).
+  - Написаны быстрые юнит- и интеграционные тесты экспорта и шеринга `src/components/__tests__/ExportPostcard.test.tsx` (66/66 тестов проходят).
   - Написано подробное руководство `README.md` на русском языке.

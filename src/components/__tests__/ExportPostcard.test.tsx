@@ -3,7 +3,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 import { ExportButton } from '../ExportButton';
 import { App } from '../../App';
-import { exportPostcardToPng } from '../../lib/exportPostcard';
+import {
+  exportPostcardToPng,
+  dataUrlToFile,
+  canSharePostcardFiles,
+  sharePostcard,
+} from '../../lib/exportPostcard';
 import { toPng } from 'html-to-image';
 import { toast } from 'sonner';
 
@@ -36,6 +41,44 @@ describe('Export Postcard & ExportButton', () => {
     naturalWidth: 1200,
     naturalHeight: 1600,
   };
+
+  const sampleBase64Png =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+  it('dataUrlToFile: synchronously converts valid base64 dataUrl to File with image/png type', () => {
+    const file = dataUrlToFile(sampleBase64Png, 'custom-card.png');
+
+    expect(file).toBeInstanceOf(File);
+    expect(file.name).toBe('custom-card.png');
+    expect(file.type).toBe('image/png');
+    expect(file.size).toBeGreaterThan(0);
+    expect(file.lastModified).toBeGreaterThan(0);
+  });
+
+  it('canSharePostcardFiles: returns true only when navigator.share and canShare accept file', () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    expect(canSharePostcardFiles()).toBe(true);
+
+    // If canShare returns false
+    (navigator.canShare as unknown as ReturnType<typeof vi.fn>).mockReturnValueOnce(false);
+    expect(canSharePostcardFiles()).toBe(false);
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
 
   it('shows error toast and does not call toPng when both signature fields are empty', async () => {
     const targetRef = createRef<HTMLDivElement>();
@@ -145,7 +188,7 @@ describe('Export Postcard & ExportButton', () => {
 
     // Button should be ready again (not stuck in loading)
     expect(button).not.toBeDisabled();
-    expect(screen.getByText('Скачать открытку')).toBeInTheDocument();
+    expect(screen.getByTestId('export-button')).toBeInTheDocument();
 
     consoleErrorSpy.mockRestore();
   });
@@ -193,6 +236,227 @@ describe('Export Postcard & ExportButton', () => {
     expect(document.querySelector('[data-testid="export-download-link"]')).toBeNull();
 
     clickSpy.mockRestore();
+  });
+
+  it('shares postcard when clicking share button with valid signature', async () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(() => Promise.resolve()),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to="Любимой маме"
+        from="Анна"
+        stageDimensions={dummyDimensions}
+        templateName="Классика"
+        showShare={true}
+      />
+    );
+
+    const shareBtn = screen.getByTestId('share-button');
+    expect(shareBtn).toBeInTheDocument();
+    expect(shareBtn).toHaveAttribute('aria-disabled', 'false');
+
+    fireEvent.click(shareBtn);
+
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledTimes(1);
+      expect(navigator.share).toHaveBeenCalledWith({
+        files: [expect.any(File)],
+        title: 'Открытка',
+      });
+    });
+
+    const shareArg = (navigator.share as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const sharedFile = shareArg.files[0] as File;
+    expect(sharedFile.name).toContain('классика');
+    expect(sharedFile.type).toBe('image/png');
+    expect(toast.success).toHaveBeenCalledWith('Открытка отправлена');
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('shows error toast and does not call navigator.share when sharing with empty signature', async () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(() => Promise.resolve()),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to=""
+        from="   "
+        stageDimensions={dummyDimensions}
+        templateName="Минимализм"
+        showShare={true}
+      />
+    );
+
+    const shareBtn = screen.getByTestId('share-button');
+    expect(shareBtn).toHaveAttribute('aria-disabled', 'true');
+
+    fireEvent.click(shareBtn);
+
+    expect(toast.error).toHaveBeenCalledWith('Введите подпись');
+    expect(toPng).not.toHaveBeenCalled();
+    expect(navigator.share).not.toHaveBeenCalled();
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('handles AbortError gracefully when user cancels share sheet without error toast', async () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    const abortError = Object.assign(new Error('User cancelled'), { name: 'AbortError' });
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(() => Promise.reject(abortError)),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to="Другу"
+        from="Сергей"
+        stageDimensions={dummyDimensions}
+        showShare={true}
+      />
+    );
+
+    const shareBtn = screen.getByTestId('share-button');
+    fireEvent.click(shareBtn);
+
+    await waitFor(() => {
+      expect(navigator.share).toHaveBeenCalled();
+    });
+
+    // Neither error nor success toast should be displayed
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+
+    // Button should be ready again (not stuck in loading)
+    expect(shareBtn).not.toBeDisabled();
+    expect(screen.getByText('Поделиться')).toBeInTheDocument();
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('shows error toast when sharing encounters a real runtime error', async () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(() => Promise.reject(new Error('Permission denied'))),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to="Другу"
+        from="Сергей"
+        stageDimensions={dummyDimensions}
+        showShare={true}
+      />
+    );
+
+    const shareBtn = screen.getByTestId('share-button');
+    fireEvent.click(shareBtn);
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith('Не удалось поделиться открыткой');
+    });
+
+    expect(shareBtn).not.toBeDisabled();
+    expect(screen.getByText('Поделиться')).toBeInTheDocument();
+
+    consoleErrorSpy.mockRestore();
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('sharePostcard returns "unsupported" if Web Share API is not supported', async () => {
+    const originalCanShare = navigator.canShare;
+    Object.defineProperty(navigator, 'canShare', {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+
+    const dummyDiv = document.createElement('div');
+    const result = await sharePostcard({
+      targetNode: dummyDiv,
+      naturalWidth: 1000,
+      naturalHeight: 1000,
+    });
+
+    expect(result).toBe('unsupported');
+
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
   });
 
   it('integration with App: handles input and exports from App interface', async () => {
