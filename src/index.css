@@ -1,34 +1,68 @@
-/* Cyrillic Fonts from @fontsource */
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/700.css";
+/* Cyrillic & Latin Fonts from @fontsource */
+@import "@fontsource/inter/cyrillic-400.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/cyrillic-500.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/cyrillic-600.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/cyrillic-700.css";
+@import "@fontsource/inter/latin-700.css";
 
-@import "@fontsource/montserrat/400.css";
-@import "@fontsource/montserrat/700.css";
+@import "@fontsource/montserrat/cyrillic-400.css";
+@import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/cyrillic-700.css";
+@import "@fontsource/montserrat/latin-700.css";
 
-@import "@fontsource/playfair-display/400.css";
-@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/cyrillic-400.css";
+@import "@fontsource/playfair-display/latin-400.css";
+@import "@fontsource/playfair-display/cyrillic-700.css";
+@import "@fontsource/playfair-display/latin-700.css";
 
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/cyrillic-400.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/cyrillic-700.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
 
-@import "@fontsource/caveat/400.css";
-@import "@fontsource/caveat/700.css";
+@import "@fontsource/caveat/cyrillic-400.css";
+@import "@fontsource/caveat/latin-400.css";
+@import "@fontsource/caveat/cyrillic-700.css";
+@import "@fontsource/caveat/latin-700.css";
 
-@import "@fontsource/marck-script/400.css";
+@import "@fontsource/marck-script/cyrillic-400.css";
+@import "@fontsource/marck-script/latin-400.css";
 
-@import "@fontsource/bad-script/400.css";
+@import "@fontsource/bad-script/cyrillic-400.css";
+@import "@fontsource/bad-script/latin-400.css";
 
-@import "@fontsource/neucha/400.css";
+@import "@fontsource/neucha/cyrillic-400.css";
+@import "@fontsource/neucha/latin-400.css";
 
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
 
-/* Base styling */
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #F7F2EA;
-  color: #1F1B16;
+@theme {
+  --color-cream: #F7F2EA;
+  --color-graphite: #1F1B16;
+  --color-terracotta: #C56A4A;
+  --color-gold: #C9A227;
+  --color-forest: #2C4A3E;
+  --color-bordeaux: #6E2638;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-caveat: 'Caveat', cursive;
+  --font-marck: 'Marck Script', cursive;
+  --font-badscript: 'Bad Script', cursive;
+  --font-neucha: 'Neucha', cursive;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F7F2EA;
+    color: #1F1B16;
+  }
 }
 
 /* Warm Editorial Scrollbar */

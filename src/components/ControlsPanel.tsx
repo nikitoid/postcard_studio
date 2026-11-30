@@ -12,6 +12,7 @@ import {
 import { CardPicker } from './CardPicker';
 import { FontPicker } from './FontPicker';
 import { COLOR_SWATCHES } from '../data/fonts';
+import { cn } from '../lib/cn';
 import type { CardTemplate, PresetPosition, SignatureState } from '../types/postcard';
 
 export interface ControlsPanelProps {
@@ -58,7 +59,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
   return (
     <div
       data-testid="controls-panel"
-      className={`flex flex-col gap-6 ${className}`}
+      className={cn('flex flex-col gap-6', className)}
     >
       {/* 1. Секция: Выберите открытку */}
       <section
@@ -227,18 +228,20 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   onClick={() => onChangeSignature({ color: swatch.value })}
                   aria-label={swatch.name}
                   title={swatch.name}
-                  className={`relative w-8 h-8 rounded-full border transition-all duration-150 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] ${
+                  className={cn(
+                    'relative w-8 h-8 rounded-full border transition-all duration-150 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA]',
                     isSelected
                       ? 'ring-2 ring-offset-2 ring-[#C56A4A] ring-offset-[#F7F2EA] scale-110 shadow-sm'
                       : 'hover:scale-105 border-[#1F1B16]/15 hover:border-[#1F1B16]/30'
-                  }`}
+                  )}
                   style={{ backgroundColor: swatch.value }}
                 >
                   {isSelected && (
                     <Check
-                      className={`w-4 h-4 ${
+                      className={cn(
+                        'w-4 h-4',
                         swatch.value === '#FFFFFF' ? 'text-black' : 'text-white'
-                      }`}
+                      )}
                       aria-hidden="true"
                       strokeWidth={2.5}
                     />
@@ -272,25 +275,28 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
         </div>
 
         {/* Тумблер: Тень текста */}
-        <label
-          htmlFor="text-shadow-toggle"
-          className="flex items-center justify-between cursor-pointer pt-3 border-t border-[#1F1B16]/10 text-xs text-[#1F1B16] font-medium"
-        >
-          <span className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between pt-3 border-t border-[#1F1B16]/10 text-xs text-[#1F1B16] font-medium">
+          <label
+            htmlFor="text-shadow-toggle"
+            className="flex items-center gap-1.5 cursor-pointer"
+          >
             <span>Тень текста</span>
             <span className="text-[11px] text-[#1F1B16]/50">(контраст)</span>
-          </span>
-          <div className="relative inline-flex items-center cursor-pointer">
+          </label>
+          <div className="relative inline-flex items-center">
             <input
               id="text-shadow-toggle"
               type="checkbox"
               checked={signature.textShadow}
               onChange={(e) => onChangeSignature({ textShadow: e.target.checked })}
-              className="sr-only peer"
+              className="absolute inset-0 z-10 w-full h-full opacity-0 cursor-pointer peer"
             />
-            <div className="w-10 h-6 bg-[#1F1B16]/15 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#C56A4A]/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C56A4A]"></div>
+            <span
+              aria-hidden="true"
+              className="w-10 h-6 bg-[#1F1B16]/15 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#C56A4A]/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C56A4A]"
+            />
           </div>
-        </label>
+        </div>
       </section>
 
       {/* 5. Секция: Положение */}

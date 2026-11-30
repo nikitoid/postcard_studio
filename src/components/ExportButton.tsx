@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Download, Share2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -6,6 +6,7 @@ import {
   sharePostcard,
   canSharePostcardFiles,
 } from '../lib/exportPostcard';
+import { cn } from '../lib/cn';
 import type { StageDimensions } from './CardStage';
 
 export interface ExportButtonProps {
@@ -53,13 +54,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
 }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
-  const [canShare, setCanShare] = useState<boolean>(
-    () => showShare !== false && canSharePostcardFiles()
-  );
-
-  useEffect(() => {
-    setCanShare(showShare !== false && canSharePostcardFiles());
-  }, [showShare]);
+  const canShare = showShare !== false && canSharePostcardFiles();
 
   const trimmedTo = to.trim();
   const trimmedFrom = from.trim();
@@ -163,7 +158,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   return (
     <div
       data-testid="export-actions-group"
-      className={`w-full ${canShare ? 'flex items-center gap-3' : ''} ${className}`}
+      className={cn('w-full', canShare && 'flex items-center gap-3', className)}
     >
       {/* Primary Download Button */}
       <button
@@ -173,15 +168,16 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
         disabled={isBusy}
         aria-disabled={!hasSignature}
         aria-label="Скачать открытку"
-        className={`${baseBtnClass} ${
-          canShare ? 'flex-1' : 'w-full'
-        } text-white shadow-[0_4px_20px_-2px_rgba(197,106,74,0.35)] ${
+        className={cn(
+          baseBtnClass,
+          canShare ? 'flex-1' : 'w-full',
+          'text-white shadow-[0_4px_20px_-2px_rgba(197,106,74,0.35)]',
           hasSignature
             ? 'bg-[#C56A4A] hover:bg-[#b35e40] hover:shadow-[0_6px_24px_-2px_rgba(197,106,74,0.45)]'
-            : 'bg-[#C56A4A]/60 hover:bg-[#C56A4A]/70 text-white/90 shadow-none'
-        } ${isExporting ? 'cursor-wait opacity-90' : ''} ${
-          isBusy && !isExporting ? 'opacity-60 cursor-not-allowed' : ''
-        }`}
+            : 'bg-[#C56A4A]/60 hover:bg-[#C56A4A]/70 text-white/90 shadow-none',
+          isExporting && 'cursor-wait opacity-90',
+          isBusy && !isExporting && 'opacity-60 cursor-not-allowed'
+        )}
       >
         {isExporting ? (
           <>
@@ -205,13 +201,15 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           disabled={isBusy}
           aria-disabled={!hasSignature}
           aria-label="Поделиться открыткой"
-          className={`${baseBtnClass} flex-1 border ${
+          className={cn(
+            baseBtnClass,
+            'flex-1 border',
             hasSignature
               ? 'bg-white/90 hover:bg-white text-[#C56A4A] border-[#C56A4A]/30 hover:border-[#C56A4A] shadow-[0_2px_12px_rgba(197,106,74,0.12)]'
-              : 'bg-white/60 text-[#C56A4A]/50 border-[#C56A4A]/15 shadow-none'
-          } ${isSharing ? 'cursor-wait opacity-90' : ''} ${
-            isBusy && !isSharing ? 'opacity-60 cursor-not-allowed' : ''
-          }`}
+              : 'bg-white/60 text-[#C56A4A]/50 border-[#C56A4A]/15 shadow-none',
+            isSharing && 'cursor-wait opacity-90',
+            isBusy && !isSharing && 'opacity-60 cursor-not-allowed'
+          )}
         >
           {isSharing ? (
             <>

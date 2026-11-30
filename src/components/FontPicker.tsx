@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { FONTS } from '../data/fonts';
+import { cn } from '../lib/cn';
 import type { FontOption } from '../types/postcard';
 
 export interface FontPickerProps {
@@ -29,7 +30,7 @@ export const FontPicker: React.FC<FontPickerProps> = ({
       data-testid="font-picker-grid"
       role="region"
       aria-label="Выбор шрифта подписи"
-      className={`grid grid-cols-2 gap-2.5 ${className}`}
+      className={cn('grid grid-cols-2 gap-2.5', className)}
     >
       {fonts.map((font) => {
         const isSelected = selectedFontId === font.id;
@@ -42,11 +43,12 @@ export const FontPicker: React.FC<FontPickerProps> = ({
             aria-pressed={isSelected}
             aria-label={`Шрифт: ${font.name}`}
             data-testid={`font-option-${font.id}`}
-            className={`group relative flex flex-col justify-between p-3 rounded-xl text-left cursor-pointer transition-all duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98] ${
+            className={cn(
+              'group relative flex flex-col justify-between p-3 rounded-xl text-left cursor-pointer transition-all duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98]',
               isSelected
                 ? 'border-[#C56A4A] bg-[#C56A4A]/10 text-[#C56A4A] shadow-[0_4px_12px_-2px_rgba(197,106,74,0.18)]'
                 : 'border-[#1F1B16]/10 bg-white/50 hover:bg-white hover:border-[#1F1B16]/25 text-[#1F1B16] hover:shadow-sm'
-            }`}
+            )}
           >
             {/* Header: Font Name & Check icon */}
             <div className="flex items-center justify-between w-full gap-1 mb-1">

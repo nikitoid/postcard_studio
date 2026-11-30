@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { CardStage } from './components/CardStage';
 import { ControlsPanel } from './components/ControlsPanel';
 import { ExportButton } from './components/ExportButton';
@@ -13,13 +13,8 @@ import type { StageDimensions } from './components/CardStage';
 export const App: React.FC = () => {
   const templates = useCardTemplates();
   const [selectedCard, setSelectedCard] = useState<CardTemplate | null>(templates[0] ?? null);
+  const activeCard = selectedCard ?? templates[0] ?? null;
   const cardContainerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!selectedCard && templates.length > 0) {
-      setSelectedCard(templates[0]);
-    }
-  }, [templates, selectedCard]);
 
   const [signature, setSignature] = useState<SignatureState>({
     to: '',
@@ -42,9 +37,9 @@ export const App: React.FC = () => {
   });
 
   const handleSelectCard = (template: CardTemplate) => {
-    if (selectedCard?.id === template.id) return;
+    if (activeCard?.id === template.id) return;
 
-    const currentOrientation = getTemplateOrientation(selectedCard);
+    const currentOrientation = getTemplateOrientation(activeCard);
     const nextOrientation = getTemplateOrientation(template);
 
     setSelectedCard(template);
@@ -120,7 +115,7 @@ export const App: React.FC = () => {
         <div className="order-2 lg:order-1 w-full">
           <ControlsPanel
             templates={templates}
-            selectedCard={selectedCard}
+            selectedCard={activeCard}
             onSelectCard={handleSelectCard}
             signature={signature}
             onChangeSignature={handleChangeSignature}
@@ -134,7 +129,7 @@ export const App: React.FC = () => {
           <div className="lg:sticky lg:top-8 flex flex-col gap-6">
             <CardStage
               stageRef={cardContainerRef}
-              template={selectedCard}
+              template={activeCard}
               signature={signature}
               onPositionChange={handlePositionChange}
               onStageDimensionsChange={setStageDimensions}
@@ -147,7 +142,7 @@ export const App: React.FC = () => {
                 to={signature.to}
                 from={signature.from}
                 stageDimensions={stageDimensions}
-                templateName={selectedCard?.name}
+                templateName={activeCard?.name}
               />
             </div>
           </div>
@@ -165,7 +160,7 @@ export const App: React.FC = () => {
             to={signature.to}
             from={signature.from}
             stageDimensions={stageDimensions}
-            templateName={selectedCard?.name}
+            templateName={activeCard?.name}
             showShare={true}
           />
         </div>

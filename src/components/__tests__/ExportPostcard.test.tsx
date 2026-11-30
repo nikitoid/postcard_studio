@@ -83,7 +83,6 @@ describe('Export Postcard & ExportButton', () => {
   it('shows error toast and does not call toPng when both signature fields are empty', async () => {
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -108,7 +107,6 @@ describe('Export Postcard & ExportButton', () => {
   it('successfully exports postcard when signature is provided', async () => {
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
@@ -156,7 +154,6 @@ describe('Export Postcard & ExportButton', () => {
   it('handles toPng error gracefully without crashing and resets loading state', async () => {
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     (toPng as unknown as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
@@ -253,7 +250,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -308,7 +304,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -355,7 +350,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -407,7 +401,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -464,7 +457,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(
@@ -500,7 +492,6 @@ describe('Export Postcard & ExportButton', () => {
 
     const targetRef = createRef<HTMLDivElement>();
     const dummyDiv = document.createElement('div');
-    // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
     render(

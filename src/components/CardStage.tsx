@@ -1,8 +1,9 @@
-import React, { useRef, useState, useLayoutEffect, useCallback } from 'react';
+import React, { useRef, useState, useLayoutEffect, useCallback, useImperativeHandle } from 'react';
 import { Move, AlertCircle, Image as ImageIcon } from 'lucide-react';
 import type { CardTemplate, Position, SignatureState } from '../types/postcard';
 import { useImageDimensions } from '../hooks/useImageDimensions';
 import { SignatureOverlay } from './SignatureOverlay';
+import { cn } from '../lib/cn';
 
 export type StageDimensions = {
   stageWidth: number;
@@ -45,18 +46,9 @@ export const CardStage: React.FC<CardStageProps> = ({
     height: 0,
   });
 
-  const setCombinedStageRef = useCallback(
-    (node: HTMLDivElement | null) => {
-      localStageRef.current = node;
-      if (stageRef) {
-        if (typeof stageRef === 'function') {
-          stageRef(node);
-        } else {
-          (stageRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }
-      }
-    },
-    [stageRef]
+  useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
+    stageRef,
+    () => localStageRef.current
   );
 
   // ResizeObserver to track responsive dimensions of the card stage
@@ -130,7 +122,10 @@ export const CardStage: React.FC<CardStageProps> = ({
   return (
     <div
       data-testid="card-stage-wrapper"
-      className={`relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-white/75 backdrop-blur-md rounded-2xl border border-[#1F1B16]/10 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] ${className}`}
+      className={cn(
+        'relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-white/75 backdrop-blur-md rounded-2xl border border-[#1F1B16]/10 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)]',
+        className
+      )}
     >
       {/* Empty State */}
       {!template && (
@@ -173,11 +168,12 @@ export const CardStage: React.FC<CardStageProps> = ({
           <div className="relative w-full max-w-xl flex items-center justify-center p-2 sm:p-4">
             {/* The exportable postcard node */}
             <div
-              ref={setCombinedStageRef}
+              ref={localStageRef}
               data-testid="card-stage-container"
-              className={`relative max-w-full bg-[#FAF7F2] rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none ${
+              className={cn(
+                'relative max-w-full bg-[#FAF7F2] rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
                 isLoading ? 'opacity-60 scale-[0.99]' : 'opacity-100 scale-100'
-              }`}
+              )}
               style={{
                 aspectRatio: `${naturalWidth} / ${naturalHeight}`,
               }}

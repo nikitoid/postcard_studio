@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import type { Position, SignatureState } from '../types/postcard';
 import { FONTS } from '../data/fonts';
 import { clampPosition } from '../lib/geometry';
+import { cn } from '../lib/cn';
 
 export const TEXT_SHADOW_STYLE = '0 2px 8px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.2)';
 
@@ -193,9 +194,12 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       tabIndex={0}
-      role="region"
+      role="application"
       aria-label="Подпись открытки"
-      className={`group absolute touch-none select-none cursor-grab active:cursor-grabbing ${className}`}
+      className={cn(
+        'group absolute touch-none select-none cursor-grab active:cursor-grabbing',
+        className
+      )}
       style={{
         position: 'absolute',
         left: `${signature.xPct}%`,
@@ -213,11 +217,12 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       <div
         data-export-ignore="true"
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-2 rounded-lg transition-all duration-150 ${
+        className={cn(
+          'pointer-events-none absolute -inset-2 rounded-lg transition-all duration-150',
           isDragging
             ? 'ring-2 ring-[#C56A4A] bg-[#C56A4A]/5 shadow-sm'
             : 'opacity-0 group-hover:opacity-100 ring-1 ring-dashed ring-[#C56A4A]/60'
-        }`}
+        )}
       />
 
       {/* Render "Кому" line only if non-empty */}

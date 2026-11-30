@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check, ImageOff } from 'lucide-react';
+import { cn } from '../lib/cn';
 import type { CardTemplate } from '../types/postcard';
 
 export interface CardPickerProps {
@@ -27,7 +28,10 @@ export const CardPicker: React.FC<CardPickerProps> = ({
     return (
       <div
         data-testid="card-picker-empty"
-        className={`flex flex-col items-center justify-center p-8 rounded-2xl border border-dashed border-[#1F1B16]/20 bg-white/50 text-center ${className}`}
+        className={cn(
+          'flex flex-col items-center justify-center p-8 rounded-2xl border border-dashed border-[#1F1B16]/20 bg-white/50 text-center',
+          className
+        )}
       >
         <div className="w-12 h-12 rounded-full bg-[#1F1B16]/5 flex items-center justify-center text-[#1F1B16]/40 mb-3">
           <ImageOff className="w-6 h-6" aria-hidden="true" />
@@ -45,7 +49,7 @@ export const CardPicker: React.FC<CardPickerProps> = ({
   return (
     <div
       data-testid="card-picker-grid"
-      className={`grid grid-cols-2 sm:grid-cols-3 gap-3 ${className}`}
+      className={cn('grid grid-cols-2 sm:grid-cols-3 gap-3', className)}
       role="region"
       aria-label="Галерея шаблонов открыток"
     >
@@ -59,11 +63,12 @@ export const CardPicker: React.FC<CardPickerProps> = ({
             onClick={() => onSelect(template)}
             aria-pressed={isSelected}
             aria-label={`Выбрать шаблон: ${template.name}`}
-            className={`group relative flex flex-col rounded-xl overflow-hidden text-left cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98] ${
+            className={cn(
+              'group relative flex flex-col rounded-xl overflow-hidden text-left cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98]',
               isSelected
                 ? 'ring-2 ring-[#C56A4A] bg-white shadow-[0_8px_20px_-4px_rgba(197,106,74,0.25)]'
                 : 'border border-[#1F1B16]/10 bg-white/60 hover:bg-white hover:border-[#1F1B16]/20 hover:scale-[1.02] hover:shadow-md'
-            }`}
+            )}
           >
             {/* Thumbnail container */}
             <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#1F1B16]/[0.03]">
@@ -88,9 +93,10 @@ export const CardPicker: React.FC<CardPickerProps> = ({
             {/* Template Title */}
             <div className="px-2.5 py-2 flex items-center justify-between bg-white/80 border-t border-[#1F1B16]/5">
               <span
-                className={`text-xs font-medium truncate ${
+                className={cn(
+                  'text-xs font-medium truncate',
                   isSelected ? 'text-[#C56A4A] font-semibold' : 'text-[#1F1B16]'
-                }`}
+                )}
               >
                 {template.name}
               </span>
