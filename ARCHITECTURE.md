@@ -1,6 +1,6 @@
 # Postcard Studio — Архитектурный документ проекта
 
-Данный документ является единым источником правды (Single Source of Truth) по архитектуре, визуальному стилю, структуре кода и соглашениям для ИИ-агентов и разработчиков на всех этапах реализации приложения.
+Данный документ является единым источником правды (Single Source of Truth) по архитектуре, визуальному стилю, структуре кода и соглашениям для разработчиков на всех этапах реализации и сопровождения приложения.
 
 ---
 
@@ -69,6 +69,8 @@ export type PresetPosition =
   | 'center-left' | 'center' | 'center-right'
   | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
+export type SignatureTextAlign = 'left' | 'center' | 'right';
+
 export type SignatureState = {
   to: string;
   from: string;
@@ -76,6 +78,7 @@ export type SignatureState = {
   fontSizePct: number; // 2.5 .. 9 (% от ширины открытки)
   color: string;
   textShadow: boolean;
+  textAlign: SignatureTextAlign;
   xPct: number; // 0..100
   yPct: number; // 0..100
 };
@@ -104,7 +107,7 @@ export type ColorSwatch = {
 postcard_studio-web/
 ├── ARCHITECTURE.md                 # Главный архитектурный документ (этот файл)
 ├── design-system/
-│   └── MASTER.md                   # Спецификация дизайн-системы (UI UX Pro Max)
+│   └── MASTER.md                   # Спецификация дизайн-системы Warm Editorial
 ├── eslint.config.js                # ESLint flat-конфигурация (TS, React Hooks, jsx-a11y)
 ├── index.html                      # HTML-контейнер со строгой CSP и favicon
 ├── package.json                    # Зависимости и npm-скрипты
@@ -169,15 +172,15 @@ postcard_studio-web/
 ## 6. Дорожная карта и статус этапов разработки
 
 - [x] **Шаг 1: Инициализация, архитектура, шрифты и ядро геометрии**
-  - Инициализирован проект с React, TypeScript, Tailwind, Lucide, Framer Motion, Vitest.
+  - Инициализирован проект с React, TypeScript, Tailwind, Lucide, Vitest.
   - Подключены 8 кириллических шрифтов через `@fontsource`.
   - Создан архитектурный манифест `ARCHITECTURE.md`.
   - Реализованы типы в `src/types/postcard.ts`.
   - Реализовано геометрическое ядро `src/lib/geometry.ts` с clamp и сеткой пресетов 3x3.
   - Настроены мгновенные unit-тесты (`vitest run`) со 100% прохождением.
 - [x] **Шаг 2: Каталог открыток и адаптивный интерактивный холст**
-  - Разработана дизайн-система проекта [design-system/MASTER.md](./design-system/MASTER.md) с помощью UI UX Pro Max (Warm Editorial / Boutique Stationery).
-  - Созданы 3 стильные векторные демо-открытки (`demo-01.svg`, `demo-02.svg`, `demo-03.svg`) с точными атрибутами `width`/`height`/`viewBox`.
+  - Разработана дизайн-система проекта [design-system/MASTER.md](./design-system/MASTER.md) (Warm Editorial / Boutique Stationery).
+  - Созданы 8 векторных демо-открыток (`demo-01.svg` – `demo-08.svg`) с точными атрибутами `width`/`height`/`viewBox`.
   - Реализован автоматический подхват шаблонов через `import.meta.glob` (`src/hooks/useCardTemplates.ts` и `src/data/cards.ts`).
   - Реализован хук габаритов и ориентации `useImageDimensions` с безопасным фолбэком 1200x1600.
   - Реализован доступный компонент галереи `CardPicker` с микроанимациями, tactile feedback и Empty State.
@@ -198,12 +201,12 @@ postcard_studio-web/
   - Ожидание готовности шрифтов (`document.fonts.ready`) и безопасное декодирование фоновых изображений (`img.decode()`).
   - Фильтрация сервисных рамок и подсказок через `data-export-ignore="true"`.
   - Реализованы компоненты `ToastProvider.tsx` (Sonner в палитре Warm Editorial) и `ExportButton.tsx` (валидация подписи, состояние загрузки, уведомления об успехе и ошибках, скачивание и поддержка Web Share API).
-  - Проведена финальная полировка UI/UX по чек-листу UI UX Pro Max: адаптивная сетка (Desktop `lg:grid-cols-[400px_1fr]` с `sticky top-8` сценой и Mobile со `sticky bottom-0 z-30` баром), семантика, отсутствие CLS и горизонтального скролла, уважение к `prefers-reduced-motion`.
+  - Проведена финальная полировка UI/UX и доступности (WCAG 2.2 AA+): адаптивная сетка (Desktop `lg:grid-cols-[400px_1fr]` с `sticky top-8` сценой и Mobile со `sticky bottom-0 z-30` баром), семантика, отсутствие CLS и горизонтального скролла, уважение к `prefers-reduced-motion`.
   - Кроссплатформенный мобильный шеринг (Web Share API):
     - Синхронная конвертация `dataUrlToFile` без асинхронного `fetch` для сохранения контекста `Transient Activation` в iOS Safari.
     - Проверка поддержки передачи файлов через `canSharePostcardFiles()`.
     - Разделение на чистый рендерер `generatePostcardDataUrl()`, скачивание `exportPostcardToPng()` и нативный шеринг `sharePostcard()`.
     - Безопасная обработка закрытия системного меню `AbortError` без ложных уведомлений об ошибках.
     - Адаптивный ряд кнопок «Скачать» и «Поделиться» (высота 48px, тактильный отклик, полная доступность).
-  - Написаны быстрые юнит- и интеграционные тесты экспорта и шеринга `src/components/__tests__/ExportPostcard.test.tsx` (66/66 тестов проходят).
+  - Написаны быстрые юнит- и интеграционные тесты экспорта и шеринга `src/components/__tests__/ExportPostcard.test.tsx` (79/79 тестов проходят).
   - Написано подробное руководство `README.md` на русском языке.

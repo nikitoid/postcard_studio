@@ -82,7 +82,7 @@ Eight preloaded Cyrillic fonts from `@fontsource`:
 
 ## 5. Tactile UI & Micro-Interactions
 
-Applied best practices from UI UX Pro Max:
+Interaction and motion guidelines:
 
 1. **Duration & Easing**:
    - Standard transitions: `duration-200 ease-out` (150–250ms).
@@ -121,7 +121,7 @@ Applied best practices from UI UX Pro Max:
 
 ### Gallery Card (`CardPicker` Item)
 - **Container**: Button with `relative group overflow-hidden rounded-xl border transition-all duration-200`.
-- **Thumbnail Image**: `w-full h-auto aspect-[3/4] object-cover rounded-lg loading="lazy"`.
+- **Thumbnail Image**: `w-full h-full object-contain rounded-md loading="lazy"` inside an `aspect-3/4` paper container.
 - **Selection Badge**: Terracotta circle with Lucide `Check` icon (`w-3.5 h-3.5 text-white`) positioned at `top-2.5 right-2.5`.
 - **Caption Label**: Centered, `font-medium text-xs text-[#1F1B16] tracking-wide py-1.5`.
 

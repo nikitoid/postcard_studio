@@ -103,7 +103,7 @@
   animation: badge-pop 150ms ease-out both;
 }
 
-/* UI UX Pro Max: Accessibility & Reduced Motion */
+/* Accessibility & Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
