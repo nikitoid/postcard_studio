@@ -98,6 +98,7 @@ describe('usePostcardEditor draft persistence', () => {
       fontSizePct: 9,
       color: DEFAULT_SIGNATURE.color,
       textShadow: DEFAULT_SIGNATURE.textShadow,
+      textAlign: DEFAULT_SIGNATURE.textAlign,
       xPct: 0,
       yPct: 100,
     });

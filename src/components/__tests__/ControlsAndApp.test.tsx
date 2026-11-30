@@ -20,6 +20,7 @@ const mockSignature: SignatureState = {
   fontSizePct: 4.8,
   color: '#1F1B16',
   textShadow: true,
+  textAlign: 'left',
   xPct: 55,
   yPct: 78,
 };
@@ -127,7 +128,7 @@ describe('ControlsPanel Component', () => {
 
     // 3. Font section
     expect(screen.getByTestId('controls-section-font')).toBeInTheDocument();
-    expect(screen.getByText('Шрифт')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Шрифт' })).toBeInTheDocument();
 
     // 4. Styling section
     expect(screen.getByTestId('controls-section-styling')).toBeInTheDocument();
@@ -347,5 +348,46 @@ describe('App Integration', () => {
     // Position MUST be reset to DEFAULT_POSITION
     expect(overlay.style.left).toBe(`${DEFAULT_POSITION.xPct}%`);
     expect(overlay.style.top).toBe(`${DEFAULT_POSITION.yPct}%`);
+  });
+
+  it('updates textAlign, live FontPicker preview, custom color ring, active preset, and mobile tabs', () => {
+    const onChangeSignature = vi.fn();
+    render(
+      <ControlsPanel
+        templates={mockTemplates}
+        selectedCard={mockTemplates[0]}
+        onSelectCard={vi.fn()}
+        signature={{
+          ...mockSignature,
+          to: 'Дорогой Елене',
+          color: '#123456',
+          xPct: 6,
+          yPct: 6,
+        }}
+        onChangeSignature={onChangeSignature}
+        onApplyPreset={vi.fn()}
+        onResetPosition={vi.fn()}
+      />
+    );
+
+    // Live text in FontPicker preview
+    expect(screen.getByTestId('font-sample-inter')).toHaveTextContent('Дорогой Елене');
+
+    // Custom color indicator active
+    expect(screen.getByTestId('custom-color-label')).toHaveAttribute('data-custom-active', 'true');
+
+    // Active 3x3 preset highlighted for (6, 6) -> top-left
+    expect(
+      screen.getByRole('button', { name: 'Позиция: Левый верхний угол' })
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    // Text alignment button updates signature textAlign
+    fireEvent.click(screen.getByRole('button', { name: 'По правому краю' }));
+    expect(onChangeSignature).toHaveBeenCalledWith({ textAlign: 'right' });
+
+    // Mobile tab bar switches active tab
+    const fontTab = screen.getByRole('tab', { name: 'Шрифт' });
+    fireEvent.click(fontTab);
+    expect(fontTab).toHaveAttribute('aria-selected', 'true');
   });
 });

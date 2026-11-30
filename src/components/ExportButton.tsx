@@ -164,8 +164,8 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           canShare ? 'flex-1' : 'w-full',
           'text-white shadow-[0_4px_20px_-2px_rgba(197,106,74,0.35)]',
           hasSignature
-            ? 'bg-terracotta hover:bg-[#b35e40] hover:shadow-[0_6px_24px_-2px_rgba(197,106,74,0.45)]'
-            : 'bg-terracotta/60 hover:bg-terracotta/70 text-white/90 shadow-none',
+            ? 'bg-terracotta-cta hover:bg-terracotta-cta-hover hover:shadow-[0_6px_24px_-2px_rgba(168,78,49,0.45)]'
+            : 'bg-terracotta-cta/70 hover:bg-terracotta-cta/80 text-white/95 shadow-none',
           isExporting && 'cursor-wait opacity-90',
           isBusy && !isExporting && 'opacity-60 cursor-not-allowed'
         )}

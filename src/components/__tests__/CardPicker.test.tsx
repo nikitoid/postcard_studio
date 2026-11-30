@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, renderHook } from '@testing-library/react';
+import { render, screen, fireEvent, renderHook, within } from '@testing-library/react';
 import { CardPicker } from '../CardPicker';
 import { formatCardName, parseCardModules, extractCardId } from '../../data/cards';
 import { getOrientation } from '../../lib/geometry';
@@ -146,7 +146,8 @@ describe('CardPicker Component', () => {
     expect(screen.getByText('Акварельный рассвет')).toBeInTheDocument();
     expect(screen.getByText('Золотая геометрия')).toBeInTheDocument();
 
-    const buttons = screen.getAllByRole('button');
+    const grid = screen.getByTestId('card-picker-grid');
+    const buttons = within(grid).getAllByRole('button');
     expect(buttons).toHaveLength(8);
 
     // Selected item attributes
@@ -177,6 +178,34 @@ describe('CardPicker Component', () => {
 
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith(mockTemplates[1]);
+  });
+
+  it('filters templates by orientation (portrait, landscape, square, all)', () => {
+    const onSelect = vi.fn();
+    render(
+      <CardPicker
+        templates={mockTemplates}
+        selectedId="demo-01"
+        onSelect={onSelect}
+      />
+    );
+
+    const grid = screen.getByTestId('card-picker-grid');
+    expect(within(grid).getAllByRole('button')).toHaveLength(8);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Горизонтальные' }));
+    expect(within(grid).getAllByRole('button')).toHaveLength(3);
+    expect(screen.getByText('Цветочный')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Квадратные' }));
+    expect(within(grid).getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByText('Золотая геометрия')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Вертикальные' }));
+    expect(within(grid).getAllByRole('button')).toHaveLength(4);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Все' }));
+    expect(within(grid).getAllByRole('button')).toHaveLength(8);
   });
 });
 

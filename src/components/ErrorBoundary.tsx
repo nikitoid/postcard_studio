@@ -49,7 +49,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <button
             type="button"
             onClick={this.handleReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-medium hover:bg-[#b35e40] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-cta text-white text-sm font-medium hover:bg-terracotta-cta-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Восстановить редактор</span>

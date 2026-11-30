@@ -10,6 +10,7 @@ const baseSignature: SignatureState = {
   fontSizePct: 5,
   color: '#1F1B16',
   textShadow: false,
+  textAlign: 'left',
   xPct: 10,
   yPct: 10,
 };
@@ -78,7 +79,7 @@ describe('SignatureOverlay Component', () => {
 
     const placeholder = screen.getByTestId('signature-empty-placeholder');
     expect(placeholder).toBeInTheDocument();
-    expect(placeholder).toHaveTextContent('Введите подпись в панели слева');
+    expect(placeholder).toHaveTextContent('Введите подпись в панели управления');
     expect(placeholder).toHaveAttribute('data-export-ignore', 'true');
   });
 
@@ -208,6 +209,31 @@ describe('SignatureOverlay Component', () => {
       pointerId: 1,
     });
     expect(onPositionChange).not.toHaveBeenCalled();
+  });
+
+  it('supports keyboard arrow positioning (1% step and 5% with Shift) and textAlign', () => {
+    const onPositionChange = vi.fn();
+    render(
+      <SignatureOverlay
+        signature={{ ...baseSignature, textAlign: 'center', xPct: 20, yPct: 30 }}
+        containerWidth={500}
+        containerHeight={500}
+        onPositionChange={onPositionChange}
+      />
+    );
+
+    const overlay = screen.getByTestId('signature-overlay');
+    expect(overlay.style.textAlign).toBe('center');
+    expect(overlay).toHaveAttribute('aria-roledescription', 'перетаскиваемая подпись');
+
+    fireEvent.keyDown(overlay, { key: 'ArrowRight' });
+    expect(onPositionChange).toHaveBeenLastCalledWith({ xPct: 21, yPct: 30 });
+
+    fireEvent.keyDown(overlay, { key: 'ArrowDown', shiftKey: true });
+    expect(onPositionChange).toHaveBeenLastCalledWith({ xPct: 20, yPct: 35 });
+
+    fireEvent.keyDown(overlay, { key: 'ArrowLeft', shiftKey: true });
+    expect(onPositionChange).toHaveBeenLastCalledWith({ xPct: 15, yPct: 30 });
   });
 });
 

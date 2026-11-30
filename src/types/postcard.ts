@@ -16,6 +16,8 @@ export type PresetPosition =
   | 'center-left' | 'center' | 'center-right'
   | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
+export type SignatureTextAlign = 'left' | 'center' | 'right';
+
 export type SignatureState = {
   to: string;
   from: string;
@@ -23,6 +25,7 @@ export type SignatureState = {
   fontSizePct: number; // 2.5 .. 9 (% от ширины открытки)
   color: string;
   textShadow: boolean;
+  textAlign: SignatureTextAlign;
   xPct: number; // 0..100
   yPct: number; // 0..100
 };

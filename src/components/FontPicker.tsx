@@ -8,6 +8,7 @@ export interface FontPickerProps {
   selectedFontId: string;
   onSelect: (fontId: string) => void;
   fonts?: FontOption[];
+  previewText?: string;
   className?: string;
 }
 
@@ -23,8 +24,11 @@ export const FontPicker: React.FC<FontPickerProps> = ({
   selectedFontId,
   onSelect,
   fonts = FONTS,
+  previewText,
   className = '',
 }) => {
+  const sampleText = previewText?.trim() || 'С любовью';
+
   return (
     <div
       data-testid="font-picker-grid"
@@ -75,11 +79,11 @@ export const FontPicker: React.FC<FontPickerProps> = ({
               className="text-xs text-graphite/75 truncate mt-0.5 leading-snug"
               style={{ fontFamily: font.fontFamily }}
             >
-              С любовью
+              {sampleText}
             </p>
 
             {/* Subtle font category tag */}
-            <div className="flex items-center justify-between mt-2 pt-1 border-t border-graphite/5 text-[10px] uppercase font-sans tracking-wider text-graphite/40">
+            <div className="flex items-center justify-between mt-2 pt-1 border-t border-graphite/5 text-[10px] uppercase font-sans tracking-wider text-graphite/65">
               <span>{font.category}</span>
             </div>
           </button>

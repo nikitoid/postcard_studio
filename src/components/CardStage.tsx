@@ -2,7 +2,7 @@ import React, { useRef, useState, useLayoutEffect, useCallback, useImperativeHan
 import { Move, AlertCircle, Image as ImageIcon } from 'lucide-react';
 import type { CardTemplate, Position, SignatureState } from '../types/postcard';
 import { useImageDimensions } from '../hooks/useImageDimensions';
-import { SignatureOverlay } from './SignatureOverlay';
+import { SignatureOverlay, type SignatureDragState } from './SignatureOverlay';
 import { cn } from '../lib/cn';
 
 export type StageDimensions = {
@@ -44,6 +44,11 @@ export const CardStage: React.FC<CardStageProps> = ({
   const [containerDimensions, setContainerDimensions] = useState<{ width: number; height: number }>({
     width: 0,
     height: 0,
+  });
+  const [dragGuides, setDragGuides] = useState<SignatureDragState>({
+    isDragging: false,
+    snappedX: false,
+    snappedY: false,
   });
 
   useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
@@ -133,13 +138,13 @@ export const CardStage: React.FC<CardStageProps> = ({
           data-testid="card-stage-empty"
           className="py-20 flex flex-col items-center justify-center text-center text-graphite/60 space-y-3"
         >
-          <div className="w-12 h-12 rounded-full bg-graphite/5 flex items-center justify-center text-graphite/40">
+          <div className="w-12 h-12 rounded-full bg-graphite/5 flex items-center justify-center text-graphite/65">
             <ImageIcon className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
             <p className="font-serif font-medium text-base text-graphite">Открытка не выбрана</p>
-            <p className="text-xs text-graphite/60 mt-0.5">
-              Выберите понравившийся шаблон в каталоге слева
+            <p className="text-xs text-graphite/65 mt-0.5">
+              Выберите понравившийся шаблон в каталоге
             </p>
           </div>
         </div>
@@ -171,7 +176,7 @@ export const CardStage: React.FC<CardStageProps> = ({
               ref={localStageRef}
               data-testid="card-stage-container"
               className={cn(
-                'relative max-w-full bg-paper rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
+                'relative max-w-full max-h-[38vh] lg:max-h-none bg-paper rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
                 isLoading ? 'opacity-60 scale-[0.99]' : 'opacity-100 scale-100'
               )}
               style={{
@@ -184,12 +189,35 @@ export const CardStage: React.FC<CardStageProps> = ({
                 className="w-full h-full object-contain pointer-events-none select-none block"
               />
 
+              {dragGuides.isDragging && (
+                <div
+                  data-export-ignore="true"
+                  data-testid="card-stage-center-guides"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                >
+                  <div
+                    className={cn(
+                      'absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l border-dashed transition-colors duration-100',
+                      dragGuides.snappedX ? 'border-terracotta/70' : 'border-terracotta/25'
+                    )}
+                  />
+                  <div
+                    className={cn(
+                      'absolute left-0 right-0 top-1/2 -translate-y-1/2 border-t border-dashed transition-colors duration-100',
+                      dragGuides.snappedY ? 'border-terracotta/70' : 'border-terracotta/25'
+                    )}
+                  />
+                </div>
+              )}
+
               <SignatureOverlay
                 signature={signature}
                 containerWidth={containerDimensions.width || naturalWidth}
                 containerHeight={containerDimensions.height || naturalHeight}
                 onPositionChange={onPositionChange}
                 onDimensionsChange={handleBlockDimensionsChange}
+                onDragStateChange={setDragGuides}
               />
             </div>
           </div>

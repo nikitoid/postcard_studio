@@ -22,6 +22,7 @@ export const DEFAULT_SIGNATURE: SignatureState = {
   fontSizePct: 4.5,
   color: '#1F1B16',
   textShadow: true,
+  textAlign: 'left',
   xPct: DEFAULT_POSITION.xPct,
   yPct: DEFAULT_POSITION.yPct,
 };
@@ -72,6 +73,12 @@ export function loadPostcardDraft(): StoredDraft | null {
         : DEFAULT_SIGNATURE.color;
     const textShadow =
       typeof rawSig.textShadow === 'boolean' ? rawSig.textShadow : DEFAULT_SIGNATURE.textShadow;
+    const textAlign =
+      rawSig.textAlign === 'left' ||
+      rawSig.textAlign === 'center' ||
+      rawSig.textAlign === 'right'
+        ? rawSig.textAlign
+        : DEFAULT_SIGNATURE.textAlign;
     const xPct = clampNumber(rawSig.xPct, 0, 100, DEFAULT_SIGNATURE.xPct);
     const yPct = clampNumber(rawSig.yPct, 0, 100, DEFAULT_SIGNATURE.yPct);
 
@@ -87,6 +94,7 @@ export function loadPostcardDraft(): StoredDraft | null {
         fontSizePct,
         color,
         textShadow,
+        textAlign,
         xPct,
         yPct,
       },

@@ -17,6 +17,7 @@ const mockSignature: SignatureState = {
   fontSizePct: 5,
   color: '#1F1B16',
   textShadow: false,
+  textAlign: 'left',
   xPct: 20,
   yPct: 30,
 };

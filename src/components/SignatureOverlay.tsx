@@ -5,6 +5,13 @@ import { clampPosition } from '../lib/geometry';
 import { cn } from '../lib/cn';
 
 export const TEXT_SHADOW_STYLE = '0 2px 8px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.2)';
+const CENTER_SNAP_THRESHOLD_PCT = 1.5;
+
+export type SignatureDragState = {
+  isDragging: boolean;
+  snappedX: boolean;
+  snappedY: boolean;
+};
 
 export type SignatureOverlayProps = {
   signature: SignatureState;
@@ -12,6 +19,7 @@ export type SignatureOverlayProps = {
   containerHeight: number;
   onPositionChange: (pos: Position) => void;
   onDimensionsChange?: (dims: { width: number; height: number }) => void;
+  onDragStateChange?: (state: SignatureDragState) => void;
   className?: string;
 };
 
@@ -41,6 +49,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
   containerHeight,
   onPositionChange,
   onDimensionsChange,
+  onDragStateChange,
   className = '',
 }) => {
   const blockRef = useRef<HTMLDivElement | null>(null);
@@ -113,6 +122,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
     };
 
     setIsDragging(true);
+    onDragStateChange?.({ isDragging: true, snappedX: false, snappedY: false });
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -151,14 +161,26 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       ? blockEl.offsetHeight || blockEl.getBoundingClientRect().height
       : 0;
 
+    const blockWidthPct = (blockWidthPx / stageW) * 100;
+    const blockHeightPct = (blockHeightPx / stageH) * 100;
+    const centerXPct = rawXPct + blockWidthPct / 2;
+    const centerYPct = rawYPct + blockHeightPct / 2;
+
+    const snappedX = Math.abs(centerXPct - 50) <= CENTER_SNAP_THRESHOLD_PCT;
+    const snappedY = Math.abs(centerYPct - 50) <= CENTER_SNAP_THRESHOLD_PCT;
+
+    const targetXPct = snappedX ? 50 - blockWidthPct / 2 : rawXPct;
+    const targetYPct = snappedY ? 50 - blockHeightPct / 2 : rawYPct;
+
     const clamped = clampPosition(
-      { xPct: rawXPct, yPct: rawYPct },
+      { xPct: targetXPct, yPct: targetYPct },
       blockWidthPx,
       blockHeightPx,
       stageW,
       stageH,
     );
 
+    onDragStateChange?.({ isDragging: true, snappedX, snappedY });
     onPositionChange(clamped);
   };
 
@@ -176,7 +198,56 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       }
       dragStateRef.current.isDragging = false;
       setIsDragging(false);
+      onDragStateChange?.({ isDragging: false, snappedX: false, snappedY: false });
     }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 5 : 1;
+    let deltaX = 0;
+    let deltaY = 0;
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        deltaX = -step;
+        break;
+      case 'ArrowRight':
+        deltaX = step;
+        break;
+      case 'ArrowUp':
+        deltaY = -step;
+        break;
+      case 'ArrowDown':
+        deltaY = step;
+        break;
+      default:
+        return;
+    }
+
+    e.preventDefault();
+
+    const stageW = containerWidth > 0 ? containerWidth : 600;
+    const stageH = containerHeight > 0 ? containerHeight : 800;
+    const blockEl = blockRef.current;
+    const blockWidthPx = blockEl
+      ? blockEl.offsetWidth || blockEl.getBoundingClientRect().width
+      : 0;
+    const blockHeightPx = blockEl
+      ? blockEl.offsetHeight || blockEl.getBoundingClientRect().height
+      : 0;
+
+    const clamped = clampPosition(
+      {
+        xPct: signature.xPct + deltaX,
+        yPct: signature.yPct + deltaY,
+      },
+      blockWidthPx,
+      blockHeightPx,
+      stageW,
+      stageH,
+    );
+
+    onPositionChange(clamped);
   };
 
   const trimmedTo = signature.to.trim();
@@ -193,11 +264,13 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
+      onKeyDown={handleKeyDown}
       tabIndex={0}
-      role="application"
+      role="button"
+      aria-roledescription="перетаскиваемая подпись"
       aria-label="Подпись открытки"
       className={cn(
-        'group absolute touch-none select-none cursor-grab active:cursor-grabbing',
+        'group absolute touch-none select-none cursor-grab active:cursor-grabbing rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
         className
       )}
       style={{
@@ -210,6 +283,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
         fontSize: `${fontSizePx}px`,
         fontFamily,
         color: signature.color,
+        textAlign: signature.textAlign,
         textShadow: signature.textShadow ? TEXT_SHADOW_STYLE : 'none',
       }}
     >
@@ -246,7 +320,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
           data-testid="signature-empty-placeholder"
           className="italic opacity-60 text-center leading-snug px-3 py-1.5 border border-dashed border-current/30 rounded-lg text-xs sm:text-sm select-none"
         >
-          Введите подпись в панели слева
+          Введите подпись в панели управления
         </div>
       )}
     </div>
