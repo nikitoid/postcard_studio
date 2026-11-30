@@ -79,20 +79,41 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
   const selectedFont = FONTS.find((f) => f.id === signature.fontId);
   const fontFamily = selectedFont ? selectedFont.fontFamily : "'Inter', sans-serif";
 
-  // Notify parent of block dimensions whenever content/styles change
+  // Notify parent of block dimensions and keep signature inside stage bounds
   useEffect(() => {
     if (blockRef.current) {
       const width = blockRef.current.offsetWidth || blockRef.current.getBoundingClientRect().width;
       const height = blockRef.current.offsetHeight || blockRef.current.getBoundingClientRect().height;
       onDimensionsChange?.({ width, height });
+
+      if (containerWidth > 0 && containerHeight > 0 && width > 0 && height > 0) {
+        const clamped = clampPosition(
+          { xPct: signature.xPct, yPct: signature.yPct },
+          width,
+          height,
+          containerWidth,
+          containerHeight
+        );
+        if (
+          Math.abs(clamped.xPct - signature.xPct) > 0.1 ||
+          Math.abs(clamped.yPct - signature.yPct) > 0.1
+        ) {
+          onPositionChange(clamped);
+        }
+      }
     }
   }, [
     signature.to,
     signature.from,
     signature.fontId,
     signature.fontSizePct,
+    signature.xPct,
+    signature.yPct,
+    containerWidth,
+    containerHeight,
     effectiveContainerWidth,
     onDimensionsChange,
+    onPositionChange,
   ]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

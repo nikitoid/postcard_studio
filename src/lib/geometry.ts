@@ -1,8 +1,8 @@
 import type { CardOrientation, Position, PresetPosition } from '../types/postcard';
 
 export const DEFAULT_POSITION: Position = {
-  xPct: 55,
-  yPct: 78,
+  xPct: 10,
+  yPct: 76,
 };
 
 /**

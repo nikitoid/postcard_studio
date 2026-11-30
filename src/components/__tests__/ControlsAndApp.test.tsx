@@ -228,7 +228,7 @@ describe('App Integration', () => {
     render(<App />);
 
     expect(screen.getByTestId('card-stage-container')).toBeInTheDocument();
-    // Default position is 55, 78
+    // Default position is 10, 76
     const overlay = screen.getByTestId('signature-overlay');
     expect(overlay.style.left).toBe(`${DEFAULT_POSITION.xPct}%`);
     expect(overlay.style.top).toBe(`${DEFAULT_POSITION.yPct}%`);

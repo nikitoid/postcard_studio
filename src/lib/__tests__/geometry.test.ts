@@ -10,8 +10,8 @@ import type { PresetPosition } from '../../types/postcard';
 
 describe('geometry calculations', () => {
   describe('DEFAULT_POSITION', () => {
-    it('defines an elegant bottom-right default signature position', () => {
-      expect(DEFAULT_POSITION).toEqual({ xPct: 55, yPct: 78 });
+    it('defines a safe bottom default signature position within 80% maxWidth', () => {
+      expect(DEFAULT_POSITION).toEqual({ xPct: 10, yPct: 76 });
     });
   });
 
