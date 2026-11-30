@@ -2,7 +2,7 @@
 
 > **Style Identity**: Warm Editorial / Boutique Stationery  
 > **Source of Truth**: Single Source of Truth for visual design tokens, interaction mechanics, and accessibility across Postcard Studio.  
-> **Linked with**: [ARCHITECTURE.md](file:///D:/AntigravityProjects/postcard_studio-web/ARCHITECTURE.md)
+> **Linked with**: [ARCHITECTURE.md](../ARCHITECTURE.md)
 
 ---
 

@@ -19,7 +19,7 @@
 
 ## 2. Визуальный стиль и дизайн-система (Editorial / Boutique Stationery)
 
-> 📐 **Мастер дизайн-системы**: Полная спецификация токенов, анимаций, состояний hover/focus и правил доступности зафиксирована в [design-system/MASTER.md](file:///D:/AntigravityProjects/postcard_studio-web/design-system/MASTER.md). При разработке UI-компонентов всегда сверяться с этим файлом.
+> 📐 **Мастер дизайн-системы**: Полная спецификация токенов, анимаций, состояний hover/focus и правил доступности зафиксирована в [design-system/MASTER.md](./design-system/MASTER.md). При разработке UI-компонентов всегда сверяться с этим файлом.
 
 Эстетика вдохновлена винтажными художественными журналами, тактильной текстурной бумагой и премиальной авторской канцелярией.
 
@@ -176,7 +176,7 @@ postcard_studio-web/
   - Реализовано геометрическое ядро `src/lib/geometry.ts` с clamp и сеткой пресетов 3x3.
   - Настроены мгновенные unit-тесты (`vitest run`) со 100% прохождением.
 - [x] **Шаг 2: Каталог открыток и адаптивный интерактивный холст**
-  - Разработана дизайн-система проекта [design-system/MASTER.md](file:///D:/AntigravityProjects/postcard_studio-web/design-system/MASTER.md) с помощью UI UX Pro Max (Warm Editorial / Boutique Stationery).
+  - Разработана дизайн-система проекта [design-system/MASTER.md](./design-system/MASTER.md) с помощью UI UX Pro Max (Warm Editorial / Boutique Stationery).
   - Созданы 3 стильные векторные демо-открытки (`demo-01.svg`, `demo-02.svg`, `demo-03.svg`) с точными атрибутами `width`/`height`/`viewBox`.
   - Реализован автоматический подхват шаблонов через `import.meta.glob` (`src/hooks/useCardTemplates.ts` и `src/data/cards.ts`).
   - Реализован хук габаритов и ориентации `useImageDimensions` с безопасным фолбэком 1200x1600.
