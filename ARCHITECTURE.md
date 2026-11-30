@@ -105,37 +105,51 @@ postcard_studio-web/
 ├── ARCHITECTURE.md                 # Главный архитектурный документ (этот файл)
 ├── design-system/
 │   └── MASTER.md                   # Спецификация дизайн-системы (UI UX Pro Max)
-├── index.html                      # HTML-контейнер с подключением шрифтов и шрифтовым сглаживанием
+├── eslint.config.js                # ESLint flat-конфигурация (TS, React Hooks, jsx-a11y)
+├── index.html                      # HTML-контейнер со строгой CSP и favicon
 ├── package.json                    # Зависимости и npm-скрипты
-├── postcss.config.js               # PostCSS конфигурация (Tailwind, Autoprefixer)
-├── tailwind.config.js              # Тема: cream, graphite, terracotta, gold, cormorant и др.
+├── public/
+│   └── favicon.svg                 # Минималистичный SVG-фавикон в палитре Warm Editorial
 ├── tsconfig.json                   # Корневая конфигурация TypeScript (project references)
 ├── tsconfig.app.json               # Конфигурация компиляции клиентского кода src/
 ├── tsconfig.node.json              # Конфигурация для скриптов сборки Vite/Vitest
-├── vite.config.ts                  # Конфигурация сборщика Vite с alias @ -> src/
+├── vite.config.ts                  # Конфигурация сборщика Vite + @tailwindcss/vite и alias @ -> src/
 ├── vitest.config.ts                # Конфигурация Vitest (jsdom, setupFiles)
 └── src/
     ├── assets/
-    │   └── cards/                  # Каталог предустановленных открыток (.png, .webp, .jpg)
+    │   └── cards/                  # Каталог предустановленных открыток (.png, .webp, .jpg, .svg)
     ├── components/                 # UI-компоненты редактора
-    │   ├── canvas/                 # Холст открытки, оверлей подписи, drag-контроллер
-    │   ├── controls/               # Панели ввода текста, выбора шрифта, размера и цвета
-    │   ├── gallery/                # Сетка шаблонов открыток с фильтром ориентации
-    │   └── ui/                     # Базовые UI-примитивы (кнопки, слайдеры, табы, модалки)
+    │   ├── ui/
+    │   │   └── StudioSection.tsx   # Переиспользуемая обёртка секций панели управления
+    │   ├── __tests__/              # Интеграционные и компонентные тесты
+    │   ├── CardPicker.tsx          # Галерея шаблонов открыток
+    │   ├── CardStage.tsx           # Подиум открытки с ResizeObserver
+    │   ├── ControlsPanel.tsx       # Панель из 5 секций настройки открытки
+    │   ├── ErrorBoundary.tsx       # Предохранитель рабочей области в стиле Warm Editorial
+    │   ├── ExportButton.tsx        # Скачивание PNG и нативный шеринг (Web Share API)
+    │   ├── FontPicker.tsx          # Кастомный селектор кириллических шрифтов
+    │   ├── SignatureOverlay.tsx    # Перетаскиваемый оверлей подписи
+    │   └── ToastProvider.tsx       # Провайдер уведомлений Sonner
     ├── data/
+    │   ├── cards.ts                # Словарь шаблонов, парсер glob и извлечение ID
     │   └── fonts.ts                # Реестр шрифтов FONTS и цветовой палитры COLOR_SWATCHES
-    ├── hooks/                      # Пользовательские хуки (usePostcard, useDragPosition, useExport)
+    ├── hooks/                      # Пользовательские хуки
+    │   ├── useCardTemplates.ts     # Автоматический импорт шаблонов через import.meta.glob
+    │   ├── useImageDimensions.ts   # Определение натуральных размеров и ориентации изображения
+    │   └── usePostcardEditor.ts    # Состояние редактора, автосохранение черновика и сброс
     ├── lib/
-    │   ├── geometry.ts             # Чистая математика координат, clamp и сетка пресетов 3x3
-    │   └── __tests__/
-    │       └── geometry.test.ts    # Unit-тесты для геометрии и типографики
+    │   ├── __tests__/              # Unit-тесты чистых утилит (геометрия, имена файлов)
+    │   ├── cn.ts                   # Утилита объединения Tailwind-классов (clsx + tailwind-merge)
+    │   ├── exportPostcard.ts       # Экспорт в PNG через html-to-image, Blob URL и Web Share API
+    │   ├── filename.ts             # Форматирование читаемого имени экспортируемого файла
+    │   └── geometry.ts             # Чистая математика координат, clamp и сетка пресетов 3x3
     ├── test/
-    │   └── setup.ts                # Моки ResizeObserver, document.fonts, HTMLImageElement
+    │   └── setup.ts                # Моки ResizeObserver, document.fonts, HTMLImageElement, localStorage
     ├── types/
     │   └── postcard.ts             # Единые типы сущностей открытки, подписи и пресетов
     ├── App.tsx                     # Корневой интерфейс приложения
-    ├── index.css                   # Tailwind директивы и импорты @fontsource/*
-    └── main.tsx                    # Точка входа React 18
+    ├── index.css                   # Tailwind CSS v4 (@import, @theme) и сабсеты @fontsource/*
+    └── main.tsx                    # Точка входа React 19
 ```
 
 ---

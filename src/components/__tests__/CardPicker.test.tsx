@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, renderHook } from '@testing-library/react';
 import { CardPicker } from '../CardPicker';
 import { formatCardName, parseCardModules, extractCardId } from '../../data/cards';
-import { getOrientation } from '../../hooks/useImageDimensions';
+import { getOrientation } from '../../lib/geometry';
 import { useCardTemplates } from '../../hooks/useCardTemplates';
 import type { CardTemplate } from '../../types/postcard';
 

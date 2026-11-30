@@ -44,10 +44,10 @@ export const FontPicker: React.FC<FontPickerProps> = ({
             aria-label={`Шрифт: ${font.name}`}
             data-testid={`font-option-${font.id}`}
             className={cn(
-              'group relative flex flex-col justify-between p-3 rounded-xl text-left cursor-pointer transition-all duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98]',
+              'group relative flex flex-col justify-between p-3 rounded-xl text-left cursor-pointer transition-all duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.98]',
               isSelected
-                ? 'border-[#C56A4A] bg-[#C56A4A]/10 text-[#C56A4A] shadow-[0_4px_12px_-2px_rgba(197,106,74,0.18)]'
-                : 'border-[#1F1B16]/10 bg-white/50 hover:bg-white hover:border-[#1F1B16]/25 text-[#1F1B16] hover:shadow-sm'
+                ? 'border-terracotta bg-terracotta/10 text-terracotta shadow-[0_4px_12px_-2px_rgba(197,106,74,0.18)]'
+                : 'border-graphite/10 bg-white/50 hover:bg-white hover:border-graphite/25 text-graphite hover:shadow-sm'
             )}
           >
             {/* Header: Font Name & Check icon */}
@@ -62,7 +62,7 @@ export const FontPicker: React.FC<FontPickerProps> = ({
               {isSelected && (
                 <div
                   data-testid={`font-selected-badge-${font.id}`}
-                  className="w-4 h-4 rounded-full bg-[#C56A4A] text-white flex items-center justify-center shrink-0 ml-1 shadow-sm"
+                  className="w-4 h-4 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 ml-1 shadow-sm"
                 >
                   <Check className="w-2.5 h-2.5" aria-hidden="true" strokeWidth={3} />
                 </div>
@@ -72,14 +72,14 @@ export const FontPicker: React.FC<FontPickerProps> = ({
             {/* Cyrillic Preview sample rendered in the font itself */}
             <p
               data-testid={`font-sample-${font.id}`}
-              className="text-xs text-[#1F1B16]/75 truncate mt-0.5 leading-snug"
+              className="text-xs text-graphite/75 truncate mt-0.5 leading-snug"
               style={{ fontFamily: font.fontFamily }}
             >
               С любовью
             </p>
 
             {/* Subtle font category tag */}
-            <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#1F1B16]/5 text-[10px] uppercase font-sans tracking-wider text-[#1F1B16]/40">
+            <div className="flex items-center justify-between mt-2 pt-1 border-t border-graphite/5 text-[10px] uppercase font-sans tracking-wider text-graphite/40">
               <span>{font.category}</span>
             </div>
           </button>

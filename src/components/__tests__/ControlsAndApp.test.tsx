@@ -63,7 +63,7 @@ describe('FontPicker Component', () => {
 
     const activeBtn = screen.getByRole('button', { name: /Шрифт: Cormorant Garamond/i });
     expect(activeBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(activeBtn.className).toContain('border-[#C56A4A]');
+    expect(activeBtn.className).toContain('border-terracotta');
 
     const inactiveBtn = screen.getByRole('button', { name: /Шрифт: Inter/i });
     expect(inactiveBtn).toHaveAttribute('aria-pressed', 'false');

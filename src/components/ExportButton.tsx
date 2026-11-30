@@ -6,6 +6,7 @@ import {
   sharePostcard,
   canSharePostcardFiles,
 } from '../lib/exportPostcard';
+import { buildPostcardFileName } from '../lib/filename';
 import { cn } from '../lib/cn';
 import type { StageDimensions } from './CardStage';
 
@@ -61,32 +62,31 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   const hasSignature = trimmedTo.length > 0 || trimmedFrom.length > 0;
   const isBusy = isExporting || isSharing;
 
-  const getSanitizedFileName = (): string => {
-    const sanitizedName = templateName
-      ? templateName.toLowerCase().replace(/[^a-z0-9а-яё]/gi, '-').replace(/-+/g, '-')
-      : 'postcard';
-    return `${sanitizedName}-${Date.now()}.png`;
-  };
-
-  const handleExportClick = async () => {
-    if (isBusy) return;
-
-    // Validation: at least one signature field must be filled
+  const getValidatedTargetNode = (): HTMLDivElement | null => {
     if (!hasSignature) {
       toast.error('Введите подпись');
-      return;
+      return null;
     }
 
     const targetNode = targetRef.current;
     if (!targetNode) {
       toast.error('Не удалось найти открытку для экспорта');
-      return;
+      return null;
     }
+
+    return targetNode;
+  };
+
+  const handleExportClick = async () => {
+    if (isBusy) return;
+
+    const targetNode = getValidatedTargetNode();
+    if (!targetNode) return;
 
     setIsExporting(true);
 
     try {
-      const fileName = getSanitizedFileName();
+      const fileName = buildPostcardFileName(templateName);
 
       await exportPostcardToPng({
         targetNode,
@@ -110,22 +110,13 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   const handleShareClick = async () => {
     if (isBusy) return;
 
-    // Validation: at least one signature field must be filled
-    if (!hasSignature) {
-      toast.error('Введите подпись');
-      return;
-    }
-
-    const targetNode = targetRef.current;
-    if (!targetNode) {
-      toast.error('Не удалось найти открытку для экспорта');
-      return;
-    }
+    const targetNode = getValidatedTargetNode();
+    if (!targetNode) return;
 
     setIsSharing(true);
 
     try {
-      const fileName = getSanitizedFileName();
+      const fileName = buildPostcardFileName(templateName);
 
       const result = await sharePostcard({
         targetNode,
@@ -153,7 +144,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   };
 
   const baseBtnClass =
-    'relative inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] h-12 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] active:scale-[0.98] select-none';
+    'relative inline-flex items-center justify-center gap-2 px-4 py-3 min-h-12 h-12 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.98] select-none';
 
   return (
     <div
@@ -173,8 +164,8 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           canShare ? 'flex-1' : 'w-full',
           'text-white shadow-[0_4px_20px_-2px_rgba(197,106,74,0.35)]',
           hasSignature
-            ? 'bg-[#C56A4A] hover:bg-[#b35e40] hover:shadow-[0_6px_24px_-2px_rgba(197,106,74,0.45)]'
-            : 'bg-[#C56A4A]/60 hover:bg-[#C56A4A]/70 text-white/90 shadow-none',
+            ? 'bg-terracotta hover:bg-[#b35e40] hover:shadow-[0_6px_24px_-2px_rgba(197,106,74,0.45)]'
+            : 'bg-terracotta/60 hover:bg-terracotta/70 text-white/90 shadow-none',
           isExporting && 'cursor-wait opacity-90',
           isBusy && !isExporting && 'opacity-60 cursor-not-allowed'
         )}
@@ -205,8 +196,8 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
             baseBtnClass,
             'flex-1 border',
             hasSignature
-              ? 'bg-white/90 hover:bg-white text-[#C56A4A] border-[#C56A4A]/30 hover:border-[#C56A4A] shadow-[0_2px_12px_rgba(197,106,74,0.12)]'
-              : 'bg-white/60 text-[#C56A4A]/50 border-[#C56A4A]/15 shadow-none',
+              ? 'bg-white/90 hover:bg-white text-terracotta border-terracotta/30 hover:border-terracotta shadow-[0_2px_12px_rgba(197,106,74,0.12)]'
+              : 'bg-white/60 text-terracotta/50 border-terracotta/15 shadow-none',
             isSharing && 'cursor-wait opacity-90',
             isBusy && !isSharing && 'opacity-60 cursor-not-allowed'
           )}

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { CardPicker } from './CardPicker';
 import { FontPicker } from './FontPicker';
+import { StudioSection } from './ui/StudioSection';
 import { COLOR_SWATCHES } from '../data/fonts';
 import { cn } from '../lib/cn';
 import type { CardTemplate, PresetPosition, SignatureState } from '../types/postcard';
@@ -62,53 +63,41 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
       className={cn('flex flex-col gap-6', className)}
     >
       {/* 1. Секция: Выберите открытку */}
-      <section
-        data-testid="controls-section-card"
-        className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-4"
-      >
-        <div className="flex items-center justify-between pb-3 border-b border-[#1F1B16]/10">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-            <h2 className="text-base font-serif font-medium text-[#1F1B16]">
-              Выберите открытку
-            </h2>
-          </div>
-          <span className="text-xs bg-[#C56A4A]/10 text-[#C56A4A] px-2.5 py-0.5 rounded-full font-medium">
+      <StudioSection
+        testId="controls-section-card"
+        title="Выберите открытку"
+        icon={<Sparkles className="w-4 h-4" />}
+        rightSlot={
+          <span className="text-xs bg-terracotta/10 text-terracotta px-2.5 py-0.5 rounded-full font-medium">
             {templates.length}
           </span>
-        </div>
-
+        }
+      >
         <CardPicker
           templates={templates}
           selectedId={selectedCard?.id ?? null}
           onSelect={onSelectCard}
         />
-      </section>
+      </StudioSection>
 
       {/* 2. Секция: Подпись */}
-      <section
-        data-testid="controls-section-signature"
-        className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-4"
+      <StudioSection
+        testId="controls-section-signature"
+        title="Подпись"
+        icon={<PenLine className="w-4 h-4" />}
       >
-        <div className="flex items-center gap-2 pb-3 border-b border-[#1F1B16]/10">
-          <PenLine className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-          <h2 className="text-base font-serif font-medium text-[#1F1B16]">
-            Подпись
-          </h2>
-        </div>
-
         {/* Input: Кому */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label
               htmlFor="signature-to-input"
-              className="text-xs font-medium text-[#1F1B16]/75 uppercase tracking-wider"
+              className="text-xs font-medium text-graphite/75 uppercase tracking-wider"
             >
               Кому
             </label>
             <span
               data-testid="signature-to-counter"
-              className="text-[11px] font-mono text-[#1F1B16]/50"
+              className="text-[11px] font-mono text-graphite/50"
             >
               {signature.to.length}/80
             </span>
@@ -120,7 +109,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
             value={signature.to}
             onChange={(e) => onChangeSignature({ to: e.target.value })}
             placeholder="Например: Любимой маме"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F2EA]/60 border border-[#1F1B16]/15 text-sm text-[#1F1B16] placeholder:text-[#1F1B16]/40 focus:outline-none focus:ring-2 focus:ring-[#C56A4A]/50 focus:border-[#C56A4A] transition-all"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-graphite/15 text-sm text-graphite placeholder:text-graphite/40 focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta transition-all"
           />
         </div>
 
@@ -129,13 +118,13 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
           <div className="flex items-center justify-between">
             <label
               htmlFor="signature-from-input"
-              className="text-xs font-medium text-[#1F1B16]/75 uppercase tracking-wider"
+              className="text-xs font-medium text-graphite/75 uppercase tracking-wider"
             >
               От кого
             </label>
             <span
               data-testid="signature-from-counter"
-              className="text-[11px] font-mono text-[#1F1B16]/50"
+              className="text-[11px] font-mono text-graphite/50"
             >
               {signature.from.length}/80
             </span>
@@ -147,53 +136,42 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
             value={signature.from}
             onChange={(e) => onChangeSignature({ from: e.target.value })}
             placeholder="Например: С любовью, Анна"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F2EA]/60 border border-[#1F1B16]/15 text-sm text-[#1F1B16] placeholder:text-[#1F1B16]/40 focus:outline-none focus:ring-2 focus:ring-[#C56A4A]/50 focus:border-[#C56A4A] transition-all"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-cream/60 border border-graphite/15 text-sm text-graphite placeholder:text-graphite/40 focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta transition-all"
           />
         </div>
-      </section>
+      </StudioSection>
 
       {/* 3. Секция: Шрифт */}
-      <section
-        data-testid="controls-section-font"
-        className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-4"
+      <StudioSection
+        testId="controls-section-font"
+        title="Шрифт"
+        icon={<Type className="w-4 h-4" />}
       >
-        <div className="flex items-center gap-2 pb-3 border-b border-[#1F1B16]/10">
-          <Type className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-          <h2 className="text-base font-serif font-medium text-[#1F1B16]">
-            Шрифт
-          </h2>
-        </div>
-
         <FontPicker
           selectedFontId={signature.fontId}
           onSelect={(fontId) => onChangeSignature({ fontId })}
         />
-      </section>
+      </StudioSection>
 
       {/* 4. Секция: Оформление */}
-      <section
-        data-testid="controls-section-styling"
-        className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-5"
+      <StudioSection
+        testId="controls-section-styling"
+        title="Оформление"
+        icon={<Sliders className="w-4 h-4" />}
+        className="gap-5"
       >
-        <div className="flex items-center gap-2 pb-3 border-b border-[#1F1B16]/10">
-          <Sliders className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-          <h2 className="text-base font-serif font-medium text-[#1F1B16]">
-            Оформление
-          </h2>
-        </div>
-
         {/* Размер текста */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label
               htmlFor="font-size-slider"
-              className="text-xs font-medium text-[#1F1B16]/75 uppercase tracking-wider"
+              className="text-xs font-medium text-graphite/75 uppercase tracking-wider"
             >
               Размер текста
             </label>
             <span
               data-testid="font-size-display"
-              className="text-xs font-mono font-medium text-[#C56A4A]"
+              className="text-xs font-mono font-medium text-terracotta"
             >
               {signature.fontSizePct}%
             </span>
@@ -208,13 +186,13 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
             onChange={(e) =>
               onChangeSignature({ fontSizePct: parseFloat(e.target.value) })
             }
-            className="w-full h-2 bg-[#1F1B16]/10 rounded-lg appearance-none cursor-pointer accent-[#C56A4A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60"
+            className="w-full h-2 bg-graphite/10 rounded-lg appearance-none cursor-pointer accent-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60"
           />
         </div>
 
         {/* Цветовые свотчи + кастомный цвет */}
         <div className="space-y-2">
-          <span className="text-xs font-medium text-[#1F1B16]/75 uppercase tracking-wider block">
+          <span className="text-xs font-medium text-graphite/75 uppercase tracking-wider block">
             Цвет чернил
           </span>
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -229,10 +207,10 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   aria-label={swatch.name}
                   title={swatch.name}
                   className={cn(
-                    'relative w-8 h-8 rounded-full border transition-all duration-150 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA]',
+                    'relative w-8 h-8 rounded-full border transition-all duration-150 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
                     isSelected
-                      ? 'ring-2 ring-offset-2 ring-[#C56A4A] ring-offset-[#F7F2EA] scale-110 shadow-sm'
-                      : 'hover:scale-105 border-[#1F1B16]/15 hover:border-[#1F1B16]/30'
+                      ? 'ring-2 ring-offset-2 ring-terracotta ring-offset-cream scale-110 shadow-sm'
+                      : 'hover:scale-105 border-graphite/15 hover:border-graphite/30'
                   )}
                   style={{ backgroundColor: swatch.value }}
                 >
@@ -255,7 +233,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
               <label
                 htmlFor="custom-color-picker"
                 title="Выбрать свой цвет"
-                className="relative w-8 h-8 rounded-full border border-[#1F1B16]/20 flex items-center justify-center cursor-pointer hover:scale-105 transition-all overflow-hidden bg-gradient-to-tr from-rose-400 via-amber-300 to-teal-400 shadow-sm focus-within:ring-2 focus-within:ring-[#C56A4A] focus-within:ring-offset-2"
+                className="relative w-8 h-8 rounded-full border border-graphite/20 flex items-center justify-center cursor-pointer hover:scale-105 transition-all overflow-hidden bg-linear-to-tr from-rose-400 via-amber-300 to-teal-400 shadow-sm focus-within:ring-2 focus-within:ring-terracotta focus-within:ring-offset-2"
               >
                 <input
                   id="custom-color-picker"
@@ -275,13 +253,13 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
         </div>
 
         {/* Тумблер: Тень текста */}
-        <div className="flex items-center justify-between pt-3 border-t border-[#1F1B16]/10 text-xs text-[#1F1B16] font-medium">
+        <div className="flex items-center justify-between pt-3 border-t border-graphite/10 text-xs text-graphite font-medium">
           <label
             htmlFor="text-shadow-toggle"
             className="flex items-center gap-1.5 cursor-pointer"
           >
             <span>Тень текста</span>
-            <span className="text-[11px] text-[#1F1B16]/50">(контраст)</span>
+            <span className="text-[11px] text-graphite/50">(контраст)</span>
           </label>
           <div className="relative inline-flex items-center">
             <input
@@ -293,35 +271,29 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
             />
             <span
               aria-hidden="true"
-              className="w-10 h-6 bg-[#1F1B16]/15 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#C56A4A]/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C56A4A]"
+              className="w-10 h-6 bg-graphite/15 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-terracotta/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-terracotta"
             />
           </div>
         </div>
-      </section>
+      </StudioSection>
 
       {/* 5. Секция: Положение */}
-      <section
-        data-testid="controls-section-position"
-        className="bg-white/75 backdrop-blur-md border border-[#1F1B16]/10 rounded-2xl p-6 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)] flex flex-col gap-4"
-      >
-        <div className="flex items-center justify-between pb-3 border-b border-[#1F1B16]/10">
-          <div className="flex items-center gap-2">
-            <Grid className="w-4 h-4 text-[#C56A4A]" aria-hidden="true" />
-            <h2 className="text-base font-serif font-medium text-[#1F1B16]">
-              Положение
-            </h2>
-          </div>
+      <StudioSection
+        testId="controls-section-position"
+        title="Положение"
+        icon={<Grid className="w-4 h-4" />}
+        rightSlot={
           <button
             type="button"
             onClick={onResetPosition}
             aria-label="Сбросить позицию"
-            className="text-xs text-[#C56A4A] hover:text-[#C56A4A]/80 flex items-center gap-1.5 font-medium cursor-pointer transition-colors px-2 py-1 rounded-lg hover:bg-[#C56A4A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60"
+            className="text-xs text-terracotta hover:text-terracotta/80 flex items-center gap-1.5 font-medium cursor-pointer transition-colors px-2 py-1 rounded-lg hover:bg-terracotta/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Сбросить</span>
           </button>
-        </div>
-
+        }
+      >
         {/* 3x3 Preset Grid */}
         <div
           data-testid="preset-position-grid"
@@ -334,17 +306,17 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
               onClick={() => onApplyPreset(btn.id)}
               aria-label={btn.label}
               title={btn.label}
-              className="h-10 rounded-xl bg-[#F7F2EA]/80 hover:bg-[#C56A4A]/15 hover:text-[#C56A4A] border border-[#1F1B16]/10 text-sm font-medium flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60"
+              className="h-10 rounded-xl bg-cream/80 hover:bg-terracotta/15 hover:text-terracotta border border-graphite/10 text-sm font-medium flex items-center justify-center transition-all cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60"
             >
               {btn.icon}
             </button>
           ))}
         </div>
 
-        <div className="text-center text-xs font-mono text-[#1F1B16]/50 pt-1">
+        <div className="text-center text-xs font-mono text-graphite/50 pt-1">
           X: {signature.xPct}% • Y: {signature.yPct}%
         </div>
-      </section>
+      </StudioSection>
     </div>
   );
 };

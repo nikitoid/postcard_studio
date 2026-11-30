@@ -1,4 +1,5 @@
 import { toPng } from 'html-to-image';
+import { buildPostcardFileName } from './filename';
 
 export interface ExportPostcardOptions {
   /** The DOM element representing the card canvas stage */
@@ -9,7 +10,7 @@ export interface ExportPostcardOptions {
   naturalHeight: number;
   /** Currently rendered container width on screen (for exact scale factor) */
   stageWidth?: number;
-  /** Desired export file name, defaults to `postcard-${Date.now()}.png` */
+  /** Desired export file name, defaults to `postcard-YYYY-MM-DD-HHmm.png` */
   fileName?: string;
   /** Background color for canvas export, defaults to '#ffffff' */
   backgroundColor?: string;
@@ -115,11 +116,6 @@ export const canSharePostcardFiles = (): boolean => {
 };
 
 /**
- * Alias for canSharePostcardFiles for backwards compatibility.
- */
-export const canShareFiles = canSharePostcardFiles;
-
-/**
  * Renders the postcard DOM node to a high-resolution base64 PNG Data URL
  * matching natural image dimensions without UI chrome or placeholders.
  */
@@ -179,7 +175,7 @@ export const exportPostcardToPng = async (
   options: ExportPostcardOptions
 ): Promise<string> => {
   const dataUrl = await generatePostcardDataUrl(options);
-  const fileName = options.fileName || `postcard-${Date.now()}.png`;
+  const fileName = options.fileName || buildPostcardFileName();
 
   // Trigger download via temporary Blob Object URL to avoid large base64 href memory overhead
   if (typeof document !== 'undefined') {
@@ -224,7 +220,7 @@ export const sharePostcard = async (
   }
 
   const dataUrl = await generatePostcardDataUrl(options);
-  const fileName = options.fileName || `postcard-${Date.now()}.png`;
+  const fileName = options.fileName || buildPostcardFileName();
   const file = dataUrlToFile(dataUrl, fileName);
 
   try {
@@ -251,35 +247,5 @@ export const sharePostcard = async (
     }
 
     throw err;
-  }
-};
-
-/**
- * Legacy helper for sharing via Web Share API using existing dataUrl.
- */
-export const sharePostcardFile = async (
-  dataUrl: string,
-  fileName?: string
-): Promise<boolean> => {
-  if (!canSharePostcardFiles()) {
-    return false;
-  }
-
-  try {
-    const finalName = fileName || `postcard-${Date.now()}.png`;
-    const file = dataUrlToFile(dataUrl, finalName);
-
-    if (!navigator.canShare?.({ files: [file] })) {
-      return false;
-    }
-
-    await navigator.share({
-      files: [file],
-      title: 'Открытка',
-    });
-    return true;
-  } catch (e) {
-    console.warn('Share aborted or failed:', e);
-    return false;
   }
 };

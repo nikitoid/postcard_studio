@@ -1,158 +1,87 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { CardStage } from './components/CardStage';
 import { ControlsPanel } from './components/ControlsPanel';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ExportButton } from './components/ExportButton';
 import { ToastProvider } from './components/ToastProvider';
-import { useCardTemplates } from './hooks/useCardTemplates';
-import { FONTS } from './data/fonts';
-import { getTemplateOrientation } from './data/cards';
-import { DEFAULT_POSITION, getPresetCoordinates } from './lib/geometry';
-import type { CardTemplate, Position, PresetPosition, SignatureState } from './types/postcard';
-import type { StageDimensions } from './components/CardStage';
+import { usePostcardEditor } from './hooks/usePostcardEditor';
 
 export const App: React.FC = () => {
-  const templates = useCardTemplates();
-  const [selectedCard, setSelectedCard] = useState<CardTemplate | null>(templates[0] ?? null);
-  const activeCard = selectedCard ?? templates[0] ?? null;
   const cardContainerRef = useRef<HTMLDivElement | null>(null);
-
-  const [signature, setSignature] = useState<SignatureState>({
-    to: '',
-    from: '',
-    fontId: FONTS[0].id,
-    fontSizePct: 4.5,
-    color: '#1F1B16',
-    textShadow: true,
-    xPct: DEFAULT_POSITION.xPct,
-    yPct: DEFAULT_POSITION.yPct,
-  });
-
-  const [stageDimensions, setStageDimensions] = useState<StageDimensions>({
-    stageWidth: 600,
-    stageHeight: 800,
-    blockWidth: 160,
-    blockHeight: 60,
-    naturalWidth: 1200,
-    naturalHeight: 1600,
-  });
-
-  const handleSelectCard = (template: CardTemplate) => {
-    if (activeCard?.id === template.id) return;
-
-    const currentOrientation = getTemplateOrientation(activeCard);
-    const nextOrientation = getTemplateOrientation(template);
-
-    setSelectedCard(template);
-
-    // If orientation changed, reset position to DEFAULT_POSITION;
-    // Otherwise keep custom position and all input fields
-    if (currentOrientation !== nextOrientation) {
-      setSignature((prev) => ({
-        ...prev,
-        xPct: DEFAULT_POSITION.xPct,
-        yPct: DEFAULT_POSITION.yPct,
-      }));
-    }
-  };
-
-  const handleChangeSignature = (patch: Partial<SignatureState>) => {
-    setSignature((prev) => ({ ...prev, ...patch }));
-  };
-
-  const handlePositionChange = (pos: Position) => {
-    setSignature((prev) => ({
-      ...prev,
-      xPct: Math.round(pos.xPct * 10) / 10,
-      yPct: Math.round(pos.yPct * 10) / 10,
-    }));
-  };
-
-  const handleApplyPreset = (preset: PresetPosition) => {
-    const newPos = getPresetCoordinates(
-      preset,
-      stageDimensions.blockWidth,
-      stageDimensions.blockHeight,
-      stageDimensions.stageWidth,
-      stageDimensions.stageHeight,
-      6
-    );
-    setSignature((prev) => ({
-      ...prev,
-      xPct: Math.round(newPos.xPct * 10) / 10,
-      yPct: Math.round(newPos.yPct * 10) / 10,
-    }));
-  };
-
-  const handleResetPosition = () => {
-    setSignature((prev) => ({
-      ...prev,
-      xPct: DEFAULT_POSITION.xPct,
-      yPct: DEFAULT_POSITION.yPct,
-    }));
-  };
+  const {
+    templates,
+    activeCard,
+    signature,
+    stageDimensions,
+    setStageDimensions,
+    handleSelectCard,
+    handleChangeSignature,
+    handlePositionChange,
+    handleApplyPreset,
+    handleResetPosition,
+  } = usePostcardEditor();
 
   return (
-    <div className="min-h-screen bg-[#F7F2EA] text-[#1F1B16] flex flex-col justify-between p-4 sm:p-8 lg:p-12 pb-28 sm:pb-32 lg:pb-12">
+    <div className="min-h-screen bg-cream text-graphite flex flex-col justify-between p-4 sm:p-8 lg:p-12 pb-28 sm:pb-32 lg:pb-12">
       {/* Toast notifications container */}
       <ToastProvider />
 
       {/* Header */}
       <header className="max-w-6xl mx-auto w-full text-center py-6 sm:py-8">
-        <h1
-          className="text-4xl sm:text-5xl font-serif text-[#1F1B16] tracking-tight"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
+        <h1 className="text-4xl sm:text-5xl font-serif text-graphite tracking-tight">
           Студия открыток
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-[#1F1B16]/70 max-w-lg mx-auto font-sans leading-relaxed">
+        <p className="mt-2 text-sm sm:text-base text-graphite/70 max-w-lg mx-auto font-sans leading-relaxed">
           Создавайте и оформляйте персональные открытки с авторской кириллической типографикой
         </p>
       </header>
 
       {/* Main Studio Area: Responsive Desktop vs Mobile layout */}
-      <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-8">
-        {/* Left Column (Desktop) / Second Section (Mobile): Controls Panel */}
-        <div className="order-2 lg:order-1 w-full">
-          <ControlsPanel
-            templates={templates}
-            selectedCard={activeCard}
-            onSelectCard={handleSelectCard}
-            signature={signature}
-            onChangeSignature={handleChangeSignature}
-            onApplyPreset={handleApplyPreset}
-            onResetPosition={handleResetPosition}
-          />
-        </div>
-
-        {/* Right Column (Desktop) / First Section (Mobile): Active Card Stage & Desktop CTA */}
-        <div className="order-1 lg:order-2 w-full">
-          <div className="lg:sticky lg:top-8 flex flex-col gap-6">
-            <CardStage
-              stageRef={cardContainerRef}
-              template={activeCard}
+      <ErrorBoundary>
+        <main className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-8">
+          {/* Left Column (Desktop) / Second Section (Mobile): Controls Panel */}
+          <div className="order-2 lg:order-1 w-full">
+            <ControlsPanel
+              templates={templates}
+              selectedCard={activeCard}
+              onSelectCard={handleSelectCard}
               signature={signature}
-              onPositionChange={handlePositionChange}
-              onStageDimensionsChange={setStageDimensions}
+              onChangeSignature={handleChangeSignature}
+              onApplyPreset={handleApplyPreset}
+              onResetPosition={handleResetPosition}
             />
+          </div>
 
-            {/* Desktop Export Button */}
-            <div className="hidden lg:block" data-testid="desktop-export-container">
-              <ExportButton
-                targetRef={cardContainerRef}
-                to={signature.to}
-                from={signature.from}
-                stageDimensions={stageDimensions}
-                templateName={activeCard?.name}
+          {/* Right Column (Desktop) / First Section (Mobile): Active Card Stage & Desktop CTA */}
+          <div className="order-1 lg:order-2 w-full">
+            <div className="lg:sticky lg:top-8 flex flex-col gap-6">
+              <CardStage
+                stageRef={cardContainerRef}
+                template={activeCard}
+                signature={signature}
+                onPositionChange={handlePositionChange}
+                onStageDimensionsChange={setStageDimensions}
               />
+
+              {/* Desktop Export Button */}
+              <div className="hidden lg:block" data-testid="desktop-export-container">
+                <ExportButton
+                  targetRef={cardContainerRef}
+                  to={signature.to}
+                  from={signature.from}
+                  stageDimensions={stageDimensions}
+                  templateName={activeCard?.name}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </ErrorBoundary>
 
       {/* Mobile Sticky Bottom Export Bar */}
       <div
         data-testid="mobile-export-bar"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 p-4 bg-[#F7F2EA]/90 backdrop-blur-md border-t border-[#1F1B16]/10 shadow-[0_-4px_24px_rgba(31,27,22,0.08)]"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 p-4 bg-cream/90 backdrop-blur-md border-t border-graphite/10 shadow-[0_-4px_24px_rgba(31,27,22,0.08)]"
       >
         <div className="max-w-md mx-auto">
           <ExportButton
@@ -167,7 +96,7 @@ export const App: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="text-center py-8 text-xs text-[#1F1B16]/50">
+      <footer className="text-center py-8 text-xs text-graphite/50">
         Студия открыток • Авторская полиграфия • {new Date().getFullYear()}
       </footer>
     </div>

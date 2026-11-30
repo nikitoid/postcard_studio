@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { CardOrientation } from '../types/postcard';
 import { KNOWN_CARD_DIMENSIONS, extractCardId } from '../data/cards';
+import { getOrientation } from '../lib/geometry';
 
 export const DEFAULT_CARD_WIDTH = 1200;
 export const DEFAULT_CARD_HEIGHT = 1600;
@@ -14,21 +15,21 @@ export type ImageDimensions = {
 };
 
 /**
- * Calculates card orientation based on aspect ratio.
- */
-export function getOrientation(width: number, height: number): CardOrientation {
-  if (width > height) return 'landscape';
-  if (height > width) return 'portrait';
-  return 'square';
-}
-
-/**
  * React hook that inspects image natural dimensions and detects orientation.
  * Employs a robust 1200x1600 fallback if dimensions are zero or loading fails.
  */
-export function useImageDimensions(src: string | undefined, templateId?: string): ImageDimensions {
+export function useImageDimensions(
+  src: string | undefined,
+  templateId?: string,
+  onResolved?: (dims: { width: number; height: number; orientation: CardOrientation }) => void
+): ImageDimensions {
   const cardId = templateId ?? (src ? extractCardId(src) : '');
   const known = cardId ? KNOWN_CARD_DIMENSIONS[cardId] : undefined;
+
+  const onResolvedRef = useRef(onResolved);
+  useEffect(() => {
+    onResolvedRef.current = onResolved;
+  }, [onResolved]);
 
   const [asyncResult, setAsyncResult] = useState<{
     src: string;
@@ -56,14 +57,16 @@ export function useImageDimensions(src: string | undefined, templateId?: string)
       const rawH = img.naturalHeight || img.height;
       const width = rawW > 0 ? rawW : DEFAULT_CARD_WIDTH;
       const height = rawH > 0 ? rawH : DEFAULT_CARD_HEIGHT;
+      const orientation = getOrientation(width, height);
 
       setAsyncResult({
         src,
         width,
         height,
-        orientation: getOrientation(width, height),
+        orientation,
         error: null,
       });
+      onResolvedRef.current?.({ width, height, orientation });
     };
 
     const handleError = () => {

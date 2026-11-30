@@ -220,8 +220,8 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
         className={cn(
           'pointer-events-none absolute -inset-2 rounded-lg transition-all duration-150',
           isDragging
-            ? 'ring-2 ring-[#C56A4A] bg-[#C56A4A]/5 shadow-sm'
-            : 'opacity-0 group-hover:opacity-100 ring-1 ring-dashed ring-[#C56A4A]/60'
+            ? 'ring-2 ring-terracotta bg-terracotta/5 shadow-sm'
+            : 'opacity-0 group-hover:opacity-100 ring-1 ring-dashed ring-terracotta/60'
         )}
       />
 

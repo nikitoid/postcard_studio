@@ -123,7 +123,7 @@ export const CardStage: React.FC<CardStageProps> = ({
     <div
       data-testid="card-stage-wrapper"
       className={cn(
-        'relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-white/75 backdrop-blur-md rounded-2xl border border-[#1F1B16]/10 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)]',
+        'relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-white/75 backdrop-blur-md rounded-2xl border border-graphite/10 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)]',
         className
       )}
     >
@@ -131,14 +131,14 @@ export const CardStage: React.FC<CardStageProps> = ({
       {!template && (
         <div
           data-testid="card-stage-empty"
-          className="py-20 flex flex-col items-center justify-center text-center text-[#1F1B16]/60 space-y-3"
+          className="py-20 flex flex-col items-center justify-center text-center text-graphite/60 space-y-3"
         >
-          <div className="w-12 h-12 rounded-full bg-[#1F1B16]/5 flex items-center justify-center text-[#1F1B16]/40">
+          <div className="w-12 h-12 rounded-full bg-graphite/5 flex items-center justify-center text-graphite/40">
             <ImageIcon className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-serif font-medium text-base text-[#1F1B16]">Открытка не выбрана</p>
-            <p className="text-xs text-[#1F1B16]/60 mt-0.5">
+            <p className="font-serif font-medium text-base text-graphite">Открытка не выбрана</p>
+            <p className="text-xs text-graphite/60 mt-0.5">
               Выберите понравившийся шаблон в каталоге слева
             </p>
           </div>
@@ -149,13 +149,13 @@ export const CardStage: React.FC<CardStageProps> = ({
       {template && error && (
         <div
           data-testid="card-stage-error"
-          className="w-full max-w-md py-12 px-6 flex flex-col items-center justify-center text-center bg-[#C56A4A]/5 border border-[#C56A4A]/20 rounded-xl space-y-2"
+          className="w-full max-w-md py-12 px-6 flex flex-col items-center justify-center text-center bg-terracotta/5 border border-terracotta/20 rounded-xl space-y-2"
         >
-          <AlertCircle className="w-8 h-8 text-[#C56A4A]" aria-hidden="true" />
-          <h3 className="font-serif font-medium text-base text-[#1F1B16]">
+          <AlertCircle className="w-8 h-8 text-terracotta" aria-hidden="true" />
+          <h3 className="font-serif font-medium text-base text-graphite">
             Не удалось загрузить открытку
           </h3>
-          <p className="text-xs text-[#1F1B16]/70">
+          <p className="text-xs text-graphite/70">
             {error.message || 'Проверьте корректность файла изображения'}
           </p>
         </div>
@@ -171,7 +171,7 @@ export const CardStage: React.FC<CardStageProps> = ({
               ref={localStageRef}
               data-testid="card-stage-container"
               className={cn(
-                'relative max-w-full bg-[#FAF7F2] rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
+                'relative max-w-full bg-paper rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
                 isLoading ? 'opacity-60 scale-[0.99]' : 'opacity-100 scale-100'
               )}
               style={{
@@ -198,9 +198,9 @@ export const CardStage: React.FC<CardStageProps> = ({
           <div
             data-export-ignore="true"
             data-testid="card-stage-hint"
-            className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#1F1B16]/10 text-xs font-medium text-[#1F1B16]/70 shadow-sm select-none transition-all duration-200"
+            className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-graphite/10 text-xs font-medium text-graphite/70 shadow-sm select-none transition-all duration-200"
           >
-            <Move className="w-3.5 h-3.5 text-[#C56A4A]" aria-hidden="true" />
+            <Move className="w-3.5 h-3.5 text-terracotta" aria-hidden="true" />
             <span>Перетащите подпись, чтобы разместить её на открытке</span>
           </div>
         </>
