@@ -111,9 +111,7 @@ describe('Export Postcard & ExportButton', () => {
     // @ts-expect-error mutable ref for test
     targetRef.current = dummyDiv;
 
-    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(
-      'data:image/png;base64,mockPngDataUrl'
-    );
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
 
     const anchorClickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 
@@ -214,9 +212,7 @@ describe('Export Postcard & ExportButton', () => {
 
   it('exportPostcardToPng function sets download filename and cleans up link', async () => {
     const dummyNode = document.createElement('div');
-    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(
-      'data:image/png;base64,dummy'
-    );
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
 
     let clickedDownload = '';
     const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
@@ -459,10 +455,134 @@ describe('Export Postcard & ExportButton', () => {
     Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
   });
 
-  it('integration with App: handles input and exports from App interface', async () => {
-    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-      'data:image/png;base64,mockAppExport'
+  it('hides share button even when showShare={true} if Web Share API is unsupported', () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true, writable: true });
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to="Анне"
+        from="Иван"
+        stageDimensions={dummyDimensions}
+        showShare={true}
+      />
     );
+
+    expect(screen.queryByTestId('share-button')).not.toBeInTheDocument();
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('hides share button when showShare={false} even if Web Share API is supported', () => {
+    const originalShare = navigator.share;
+    const originalCanShare = navigator.canShare;
+
+    Object.defineProperty(navigator, 'share', {
+      value: vi.fn(),
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(navigator, 'canShare', {
+      value: vi.fn(() => true),
+      configurable: true,
+      writable: true,
+    });
+
+    const targetRef = createRef<HTMLDivElement>();
+    const dummyDiv = document.createElement('div');
+    // @ts-expect-error mutable ref for test
+    targetRef.current = dummyDiv;
+
+    render(
+      <ExportButton
+        targetRef={targetRef}
+        to="Анне"
+        from="Иван"
+        stageDimensions={dummyDimensions}
+        showShare={false}
+      />
+    );
+
+    expect(screen.queryByTestId('share-button')).not.toBeInTheDocument();
+
+    Object.defineProperty(navigator, 'share', { value: originalShare, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', { value: originalCanShare, configurable: true, writable: true });
+  });
+
+  it('exportPostcardToPng creates a Blob Object URL and revokes it after 1000ms', async () => {
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+
+    const createObjectURLMock = vi.fn(
+      (_obj: Blob | MediaSource) => 'blob:http://localhost/mock-postcard'
+    );
+    const revokeObjectURLMock = vi.fn();
+
+    Object.defineProperty(URL, 'createObjectURL', {
+      value: createObjectURLMock,
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      value: revokeObjectURLMock,
+      configurable: true,
+      writable: true,
+    });
+
+    vi.useFakeTimers();
+
+    const dummyNode = document.createElement('div');
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(sampleBase64Png);
+
+    let clickedHref = '';
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      clickedHref = this.href;
+    });
+
+    try {
+      await exportPostcardToPng({
+        targetNode: dummyNode,
+        naturalWidth: 1200,
+        naturalHeight: 1600,
+        stageWidth: 600,
+        fileName: 'blob-card.png',
+      });
+
+      expect(createObjectURLMock).toHaveBeenCalledTimes(1);
+      expect(createObjectURLMock.mock.calls[0][0]).toBeInstanceOf(Blob);
+      expect(clickedHref).toBe('blob:http://localhost/mock-postcard');
+      expect(revokeObjectURLMock).not.toHaveBeenCalled();
+
+      vi.advanceTimersByTime(1000);
+      expect(revokeObjectURLMock).toHaveBeenCalledWith('blob:http://localhost/mock-postcard');
+    } finally {
+      clickSpy.mockRestore();
+      vi.useRealTimers();
+      Object.defineProperty(URL, 'createObjectURL', {
+        value: originalCreateObjectURL,
+        configurable: true,
+        writable: true,
+      });
+      Object.defineProperty(URL, 'revokeObjectURL', {
+        value: originalRevokeObjectURL,
+        configurable: true,
+        writable: true,
+      });
+    }
+  });
+
+  it('integration with App: handles input and exports from App interface', async () => {
+    (toPng as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(sampleBase64Png);
     const anchorClickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 
     render(<App />);

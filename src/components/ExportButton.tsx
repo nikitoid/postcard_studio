@@ -21,7 +21,7 @@ export interface ExportButtonProps {
   templateName?: string;
   /** Custom extra styling */
   className?: string;
-  /** Force display share button (e.g. for mobile bar) */
+  /** Allow displaying share button when Web Share API file sharing is supported */
   showShare?: boolean;
   /** Callback fired on successful export */
   onExportSuccess?: () => void;
@@ -53,17 +53,12 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
 }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
-  const [canShare, setCanShare] = useState<boolean>(() => {
-    if (typeof showShare === 'boolean') return showShare;
-    return canSharePostcardFiles();
-  });
+  const [canShare, setCanShare] = useState<boolean>(
+    () => showShare !== false && canSharePostcardFiles()
+  );
 
   useEffect(() => {
-    if (typeof showShare === 'boolean') {
-      setCanShare(showShare);
-    } else {
-      setCanShare(canSharePostcardFiles());
-    }
+    setCanShare(showShare !== false && canSharePostcardFiles());
   }, [showShare]);
 
   const trimmedTo = to.trim();

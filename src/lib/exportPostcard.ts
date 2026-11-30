@@ -179,16 +179,28 @@ export const exportPostcardToPng = async (
   options: ExportPostcardOptions
 ): Promise<string> => {
   const dataUrl = await generatePostcardDataUrl(options);
+  const fileName = options.fileName || `postcard-${Date.now()}.png`;
 
-  // Trigger download via anchor element
+  // Trigger download via temporary Blob Object URL to avoid large base64 href memory overhead
   if (typeof document !== 'undefined') {
     const link = document.createElement('a');
-    link.download = options.fileName || `postcard-${Date.now()}.png`;
-    link.href = dataUrl;
+    link.download = fileName;
     link.dataset.testid = 'export-download-link';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      const file = dataUrlToFile(dataUrl, fileName);
+      const objectUrl = URL.createObjectURL(file);
+      link.href = objectUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } else {
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   }
 
   return dataUrl;

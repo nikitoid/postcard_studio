@@ -78,7 +78,7 @@ export const CardPicker: React.FC<CardPickerProps> = ({
               {isSelected && (
                 <div
                   data-testid={`card-selected-badge-${template.id}`}
-                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#C56A4A] text-white flex items-center justify-center shadow-md animate-in fade-in zoom-in-75 duration-150"
+                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#C56A4A] text-white flex items-center justify-center shadow-md animate-badge-pop"
                 >
                   <Check className="w-3.5 h-3.5" aria-hidden="true" strokeWidth={2.5} />
                 </div>

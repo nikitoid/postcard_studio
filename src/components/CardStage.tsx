@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef, useState, useLayoutEffect, useCallback } from 'react';
 import { Move, AlertCircle, Image as ImageIcon } from 'lucide-react';
 import type { CardTemplate, Position, SignatureState } from '../types/postcard';
 import { useImageDimensions } from '../hooks/useImageDimensions';
@@ -38,7 +38,7 @@ export const CardStage: React.FC<CardStageProps> = ({
     height: naturalHeight,
     isLoading,
     error,
-  } = useImageDimensions(template?.src);
+  } = useImageDimensions(template?.src, template?.id);
 
   const [containerDimensions, setContainerDimensions] = useState<{ width: number; height: number }>({
     width: 0,
@@ -60,7 +60,7 @@ export const CardStage: React.FC<CardStageProps> = ({
   );
 
   // ResizeObserver to track responsive dimensions of the card stage
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = localStageRef.current;
     if (!node) return;
 
@@ -108,7 +108,7 @@ export const CardStage: React.FC<CardStageProps> = ({
       window.addEventListener('resize', handleWindowResize);
       return () => window.removeEventListener('resize', handleWindowResize);
     }
-  }, [naturalWidth, naturalHeight, onStageDimensionsChange, template?.src]);
+  }, [naturalWidth, naturalHeight, onStageDimensionsChange, template?.src, template?.id]);
 
   const handleBlockDimensionsChange = useCallback(
     (dims: { width: number; height: number }) => {

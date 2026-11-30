@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, renderHook } from '@testing-library/react';
 import { CardStage } from '../CardStage';
+import { useImageDimensions } from '../../hooks/useImageDimensions';
 import type { CardTemplate, SignatureState } from '../../types/postcard';
 
 const mockTemplate: CardTemplate = {
@@ -74,6 +75,20 @@ describe('CardStage Component', () => {
     // Verify hint is NOT a child of card-stage-container (the exportable node)
     const cardContainer = screen.getByTestId('card-stage-container');
     expect(cardContainer).not.toContainElement(hint);
+  });
+
+  it('useImageDimensions resolves known dimensions synchronously by templateId even with hashed production src', () => {
+    const { result } = renderHook(() =>
+      useImageDimensions('/assets/demo-03-D0zy76Oi.svg', 'demo-03')
+    );
+
+    expect(result.current).toEqual({
+      width: 1600,
+      height: 1200,
+      orientation: 'landscape',
+      isLoading: false,
+      error: null,
+    });
   });
 });
 

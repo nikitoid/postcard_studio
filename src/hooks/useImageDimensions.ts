@@ -26,8 +26,8 @@ export function getOrientation(width: number, height: number): CardOrientation {
  * React hook that inspects image natural dimensions and detects orientation.
  * Employs a robust 1200x1600 fallback if dimensions are zero or loading fails.
  */
-export function useImageDimensions(src: string | undefined): ImageDimensions {
-  const cardId = src ? extractCardId(src) : '';
+export function useImageDimensions(src: string | undefined, templateId?: string): ImageDimensions {
+  const cardId = templateId ?? (src ? extractCardId(src) : '');
   const known = KNOWN_CARD_DIMENSIONS[cardId];
   const initialWidth = known?.width ?? DEFAULT_CARD_WIDTH;
   const initialHeight = known?.height ?? DEFAULT_CARD_HEIGHT;
@@ -53,7 +53,7 @@ export function useImageDimensions(src: string | undefined): ImageDimensions {
       return;
     }
 
-    const currentCardId = extractCardId(src);
+    const currentCardId = templateId ?? extractCardId(src);
     const knownDim = KNOWN_CARD_DIMENSIONS[currentCardId];
 
     let isCancelled = false;
@@ -125,7 +125,7 @@ export function useImageDimensions(src: string | undefined): ImageDimensions {
       img.onload = null;
       img.onerror = null;
     };
-  }, [src]);
+  }, [src, templateId]);
 
   return dimensions;
 }

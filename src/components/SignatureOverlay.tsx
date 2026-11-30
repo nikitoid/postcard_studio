@@ -195,7 +195,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       tabIndex={0}
       role="region"
       aria-label="Подпись открытки"
-      className={`group absolute touch-action-none select-none cursor-grab active:cursor-grabbing ${className}`}
+      className={`group absolute touch-none select-none cursor-grab active:cursor-grabbing ${className}`}
       style={{
         position: 'absolute',
         left: `${signature.xPct}%`,

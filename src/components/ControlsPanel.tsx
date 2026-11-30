@@ -229,7 +229,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
                   title={swatch.name}
                   className={`relative w-8 h-8 rounded-full border transition-all duration-150 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C56A4A]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F2EA] ${
                     isSelected
-                      ? 'ring-2 ring-offset-2 ring-[#C56A4A] ring-offset-[#F7F2EA] scale-110 shadow-xs'
+                      ? 'ring-2 ring-offset-2 ring-[#C56A4A] ring-offset-[#F7F2EA] scale-110 shadow-sm'
                       : 'hover:scale-105 border-[#1F1B16]/15 hover:border-[#1F1B16]/30'
                   }`}
                   style={{ backgroundColor: swatch.value }}
@@ -252,7 +252,7 @@ export const ControlsPanel: React.FC<ControlsPanelProps> = ({
               <label
                 htmlFor="custom-color-picker"
                 title="Выбрать свой цвет"
-                className="relative w-8 h-8 rounded-full border border-[#1F1B16]/20 flex items-center justify-center cursor-pointer hover:scale-105 transition-all overflow-hidden bg-gradient-to-tr from-rose-400 via-amber-300 to-teal-400 shadow-xs focus-within:ring-2 focus-within:ring-[#C56A4A] focus-within:ring-offset-2"
+                className="relative w-8 h-8 rounded-full border border-[#1F1B16]/20 flex items-center justify-center cursor-pointer hover:scale-105 transition-all overflow-hidden bg-gradient-to-tr from-rose-400 via-amber-300 to-teal-400 shadow-sm focus-within:ring-2 focus-within:ring-[#C56A4A] focus-within:ring-offset-2"
               >
                 <input
                   id="custom-color-picker"

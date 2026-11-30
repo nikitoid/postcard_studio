@@ -50,6 +50,22 @@ body {
   background: #C56A4A;
 }
 
+/* Card selection badge entrance animation */
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 150ms ease-out both;
+}
+
 /* UI UX Pro Max: Accessibility & Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
