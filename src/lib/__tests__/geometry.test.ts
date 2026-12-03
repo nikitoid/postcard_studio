@@ -158,15 +158,15 @@ describe('typography and colors configuration', () => {
     });
   });
 
-  it('contains color swatches with required editorial palette', () => {
+  it('contains color swatches with required archival editorial palette', () => {
     expect(COLOR_SWATCHES.length).toBeGreaterThanOrEqual(6);
     const swatchMap = new Map(COLOR_SWATCHES.map((s) => [s.id, s.value]));
 
-    expect(swatchMap.get('graphite')).toBe('#1F1B16');
+    expect(swatchMap.get('pine')).toBe('#1F4D34');
     expect(swatchMap.get('white')).toBe('#FFFFFF');
-    expect(swatchMap.get('gold')).toBe('#C9A227');
-    expect(swatchMap.get('terracotta')).toBe('#C56A4A');
-    expect(swatchMap.get('forest')).toBe('#2C4A3E');
-    expect(swatchMap.get('bordeaux')).toBe('#6E2638');
+    expect(swatchMap.get('archival-red')).toBe('#B42C23');
+    expect(swatchMap.get('gold')).toBe('#8C6A2B');
+    expect(swatchMap.get('graphite')).toBe('#1F1B16');
+    expect(swatchMap.get('slate')).toBe('#3F5C7A');
   });
 });

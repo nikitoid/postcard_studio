@@ -53,9 +53,9 @@ export const FONTS: FontOption[] = [
 
 export const COLOR_SWATCHES: ColorSwatch[] = [
   {
-    id: 'graphite',
-    name: 'Графит',
-    value: '#1F1B16',
+    id: 'pine',
+    name: 'Хвойный',
+    value: '#1F4D34',
   },
   {
     id: 'white',
@@ -63,23 +63,23 @@ export const COLOR_SWATCHES: ColorSwatch[] = [
     value: '#FFFFFF',
   },
   {
+    id: 'archival-red',
+    name: 'Архивный красный',
+    value: '#B42C23',
+  },
+  {
     id: 'gold',
-    name: 'Золото',
-    value: '#C9A227',
+    name: 'Античное золото',
+    value: '#8C6A2B',
   },
   {
-    id: 'terracotta',
-    name: 'Терракота',
-    value: '#C56A4A',
+    id: 'graphite',
+    name: 'Графит',
+    value: '#1F1B16',
   },
   {
-    id: 'forest',
-    name: 'Глубокий лес',
-    value: '#2C4A3E',
-  },
-  {
-    id: 'bordeaux',
-    name: 'Бордо',
-    value: '#6E2638',
+    id: 'slate',
+    name: 'Сланец',
+    value: '#3F5C7A',
   },
 ];

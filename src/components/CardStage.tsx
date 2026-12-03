@@ -128,7 +128,7 @@ export const CardStage: React.FC<CardStageProps> = ({
     <div
       data-testid="card-stage-wrapper"
       className={cn(
-        'relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-white/75 backdrop-blur-md rounded-2xl border border-graphite/10 shadow-[0_4px_20px_-4px_rgba(31,27,22,0.06)]',
+        'relative w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-archive-surface rounded-2xl border border-archive-border shadow-[0_10px_30px_rgba(50,71,55,0.08)]',
         className
       )}
     >
@@ -136,14 +136,14 @@ export const CardStage: React.FC<CardStageProps> = ({
       {!template && (
         <div
           data-testid="card-stage-empty"
-          className="py-20 flex flex-col items-center justify-center text-center text-graphite/60 space-y-3"
+          className="py-20 flex flex-col items-center justify-center text-center text-archive-text-muted space-y-3"
         >
-          <div className="w-12 h-12 rounded-full bg-graphite/5 flex items-center justify-center text-graphite/65">
+          <div className="w-12 h-12 rounded-full bg-white border border-archive-border-subtle flex items-center justify-center text-archive-text-muted">
             <ImageIcon className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-serif font-medium text-base text-graphite">Открытка не выбрана</p>
-            <p className="text-xs text-graphite/65 mt-0.5">
+            <p className="font-display font-bold text-base text-archive-text">Открытка не выбрана</p>
+            <p className="text-xs text-archive-text-muted mt-0.5">
               Выберите понравившийся шаблон в каталоге
             </p>
           </div>
@@ -154,13 +154,13 @@ export const CardStage: React.FC<CardStageProps> = ({
       {template && error && (
         <div
           data-testid="card-stage-error"
-          className="w-full max-w-md py-12 px-6 flex flex-col items-center justify-center text-center bg-terracotta/5 border border-terracotta/20 rounded-xl space-y-2"
+          className="w-full max-w-md py-12 px-6 flex flex-col items-center justify-center text-center bg-archive-accent-soft border border-archive-accent/25 rounded-2xl space-y-2"
         >
-          <AlertCircle className="w-8 h-8 text-terracotta" aria-hidden="true" />
-          <h3 className="font-serif font-medium text-base text-graphite">
+          <AlertCircle className="w-8 h-8 text-archive-accent" aria-hidden="true" />
+          <h3 className="font-display font-bold text-base text-archive-text">
             Не удалось загрузить открытку
           </h3>
-          <p className="text-xs text-graphite/70">
+          <p className="text-xs text-archive-text-secondary">
             {error.message || 'Проверьте корректность файла изображения'}
           </p>
         </div>
@@ -176,7 +176,7 @@ export const CardStage: React.FC<CardStageProps> = ({
               ref={localStageRef}
               data-testid="card-stage-container"
               className={cn(
-                'relative max-w-full max-h-[38vh] lg:max-h-none bg-paper rounded-xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(31,27,22,0.18),0_4px_12px_rgba(31,27,22,0.08)] transition-all duration-300 ease-out select-none',
+                'relative max-w-full max-h-[38vh] lg:max-h-[62vh] bg-white rounded-lg overflow-hidden shadow-[0_14px_36px_rgba(50,71,55,0.14)] transition-all duration-260 ease-[cubic-bezier(0.22,1,0.36,1)] select-none',
                 isLoading ? 'opacity-60 scale-[0.99]' : 'opacity-100 scale-100'
               )}
               style={{
@@ -199,13 +199,13 @@ export const CardStage: React.FC<CardStageProps> = ({
                   <div
                     className={cn(
                       'absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l border-dashed transition-colors duration-100',
-                      dragGuides.snappedX ? 'border-terracotta/70' : 'border-terracotta/25'
+                      dragGuides.snappedX ? 'border-archive-accent/70' : 'border-archive-accent/25'
                     )}
                   />
                   <div
                     className={cn(
                       'absolute left-0 right-0 top-1/2 -translate-y-1/2 border-t border-dashed transition-colors duration-100',
-                      dragGuides.snappedY ? 'border-terracotta/70' : 'border-terracotta/25'
+                      dragGuides.snappedY ? 'border-archive-accent/70' : 'border-archive-accent/25'
                     )}
                   />
                 </div>
@@ -226,9 +226,9 @@ export const CardStage: React.FC<CardStageProps> = ({
           <div
             data-export-ignore="true"
             data-testid="card-stage-hint"
-            className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-graphite/10 text-xs font-medium text-graphite/70 shadow-sm select-none transition-all duration-200"
+            className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-archive-border text-xs font-medium text-archive-text-secondary shadow-xs select-none transition-all duration-160"
           >
-            <Move className="w-3.5 h-3.5 text-terracotta" aria-hidden="true" />
+            <Move className="w-3.5 h-3.5 text-archive-accent" aria-hidden="true" />
             <span>Перетащите подпись, чтобы разместить её на открытке</span>
           </div>
         </>

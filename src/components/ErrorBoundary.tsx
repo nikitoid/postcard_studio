@@ -10,7 +10,7 @@ interface ErrorBoundaryState {
 }
 
 /**
- * Error boundary wrapping the postcard studio workspace with Warm Editorial fallback UI.
+ * Error boundary wrapping the postcard studio workspace with Light Archival Editorial fallback UI.
  */
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };
@@ -33,23 +33,23 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
         <div
           data-testid="error-boundary-fallback"
           role="alert"
-          className="max-w-xl mx-auto my-12 p-8 bg-white/80 backdrop-blur-md border border-terracotta/25 rounded-2xl shadow-[0_4px_20px_-4px_rgba(31,27,22,0.08)] text-center flex flex-col items-center gap-4"
+          className="max-w-xl mx-auto my-12 p-8 bg-archive-surface border border-archive-border rounded-2xl shadow-[0_10px_30px_rgba(50,71,55,0.08)] text-center flex flex-col items-center gap-4"
         >
-          <div className="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center text-terracotta">
+          <div className="w-12 h-12 rounded-full bg-archive-accent-soft flex items-center justify-center text-archive-accent">
             <AlertCircle className="w-6 h-6" aria-hidden="true" />
           </div>
           <div className="space-y-1.5">
-            <h2 className="font-serif text-xl font-medium text-graphite">
+            <h2 className="font-display italic text-2xl font-normal text-archive-accent">
               Произошла непредвиденная ошибка
             </h2>
-            <p className="text-sm text-graphite/70">
+            <p className="text-sm text-archive-text-secondary">
               Попробуйте восстановить рабочую область редактора.
             </p>
           </div>
           <button
             type="button"
             onClick={this.handleReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-cta text-white text-sm font-medium hover:bg-terracotta-cta-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="inline-flex items-center gap-2 min-h-[45px] px-5 py-2.5 rounded-full bg-archive-accent text-white text-sm font-semibold hover:bg-archive-accent-hover transition-colors duration-160 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-archive-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-archive-surface"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Восстановить редактор</span>

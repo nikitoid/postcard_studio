@@ -53,7 +53,7 @@ describe('FontPicker Component', () => {
     });
   });
 
-  it('highlights the active font with terracotta border and selection badge', () => {
+  it('highlights the active font with archival accent border and selection badge', () => {
     const onSelect = vi.fn();
     render(
       <FontPicker
@@ -64,7 +64,7 @@ describe('FontPicker Component', () => {
 
     const activeBtn = screen.getByRole('button', { name: /Шрифт: Cormorant Garamond/i });
     expect(activeBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(activeBtn.className).toContain('border-terracotta');
+    expect(activeBtn.className).toContain('border-archive-accent');
 
     const inactiveBtn = screen.getByRole('button', { name: /Шрифт: Inter/i });
     expect(inactiveBtn).toHaveAttribute('aria-pressed', 'false');
@@ -196,10 +196,10 @@ describe('ControlsPanel Component', () => {
     });
     expect(onChangeSignature).toHaveBeenCalledWith({ fontSizePct: 6.5 });
 
-    // Color swatch click (Terracotta)
-    const terracottaSwatch = screen.getByRole('button', { name: 'Терракота' });
-    fireEvent.click(terracottaSwatch);
-    expect(onChangeSignature).toHaveBeenCalledWith({ color: '#C56A4A' });
+    // Color swatch click (Archival Red)
+    const archivalRedSwatch = screen.getByRole('button', { name: 'Архивный красный' });
+    fireEvent.click(archivalRedSwatch);
+    expect(onChangeSignature).toHaveBeenCalledWith({ color: '#B42C23' });
 
     // Custom color input
     const customColorInput = screen.getByLabelText(/Выбрать свой цвет/i);
@@ -389,5 +389,36 @@ describe('App Integration', () => {
     const fontTab = screen.getByRole('tab', { name: 'Шрифт' });
     fireEvent.click(fontTab);
     expect(fontTab).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('toggles collapsible Font, Styling, and Position accordion sections', () => {
+    render(
+      <ControlsPanel
+        templates={mockTemplates}
+        selectedCard={mockTemplates[0]}
+        onSelectCard={vi.fn()}
+        signature={mockSignature}
+        onChangeSignature={vi.fn()}
+        onApplyPreset={vi.fn()}
+        onResetPosition={vi.fn()}
+      />
+    );
+
+    const fontToggle = screen.getByTestId('controls-section-font-toggle');
+    const stylingToggle = screen.getByTestId('controls-section-styling-toggle');
+    const positionToggle = screen.getByTestId('controls-section-position-toggle');
+
+    expect(fontToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(stylingToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(positionToggle).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(fontToggle);
+    expect(fontToggle).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(stylingToggle);
+    expect(stylingToggle).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(positionToggle);
+    expect(positionToggle).toHaveAttribute('aria-expanded', 'true');
   });
 });

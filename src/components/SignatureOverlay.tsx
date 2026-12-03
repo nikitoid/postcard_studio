@@ -291,7 +291,7 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
       aria-roledescription="перетаскиваемая подпись"
       aria-label="Подпись открытки"
       className={cn(
-        'group absolute touch-none select-none cursor-grab active:cursor-grabbing rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
+        'group absolute touch-none select-none cursor-grab active:cursor-grabbing rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white',
         className
       )}
       style={{
@@ -315,8 +315,8 @@ export const SignatureOverlay: React.FC<SignatureOverlayProps> = ({
         className={cn(
           'pointer-events-none absolute -inset-2 rounded-lg transition-all duration-150',
           isDragging
-            ? 'ring-2 ring-terracotta bg-terracotta/5 shadow-sm'
-            : 'opacity-0 group-hover:opacity-100 ring-1 ring-dashed ring-terracotta/60'
+            ? 'ring-2 ring-archive-accent bg-archive-accent/5 shadow-sm'
+            : 'opacity-0 group-hover:opacity-100 ring-1 ring-dashed ring-archive-accent/60'
         )}
       />
 

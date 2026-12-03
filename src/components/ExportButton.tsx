@@ -144,7 +144,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   };
 
   const baseBtnClass =
-    'relative inline-flex items-center justify-center gap-2 px-4 py-3 min-h-12 h-12 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.98] select-none';
+    'relative inline-flex items-center justify-center gap-2 px-5 py-3 min-h-12 h-12 rounded-full font-semibold text-sm sm:text-base transition-all duration-160 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-archive-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.98] select-none';
 
   return (
     <div
@@ -162,10 +162,10 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
         className={cn(
           baseBtnClass,
           canShare ? 'flex-1' : 'w-full',
-          'text-white shadow-[0_4px_20px_-2px_rgba(197,106,74,0.35)]',
+          'text-white shadow-[0_6px_20px_-4px_rgba(180,44,35,0.35)]',
           hasSignature
-            ? 'bg-terracotta-cta hover:bg-terracotta-cta-hover hover:shadow-[0_6px_24px_-2px_rgba(168,78,49,0.45)]'
-            : 'bg-terracotta-cta/70 hover:bg-terracotta-cta/80 text-white/95 shadow-none',
+            ? 'bg-archive-accent hover:bg-archive-accent-hover hover:shadow-[0_8px_24px_-4px_rgba(150,34,27,0.45)]'
+            : 'bg-archive-accent/65 hover:bg-archive-accent/75 text-white/95 shadow-none',
           isExporting && 'cursor-wait opacity-90',
           isBusy && !isExporting && 'opacity-60 cursor-not-allowed'
         )}
@@ -194,10 +194,10 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           aria-label="Поделиться открыткой"
           className={cn(
             baseBtnClass,
-            'flex-1 border',
+            'flex-1 border-[1.5px]',
             hasSignature
-              ? 'bg-white/90 hover:bg-white text-terracotta border-terracotta/30 hover:border-terracotta shadow-[0_2px_12px_rgba(197,106,74,0.12)]'
-              : 'bg-white/60 text-terracotta/50 border-terracotta/15 shadow-none',
+              ? 'border-archive-accent bg-white text-archive-accent hover:bg-archive-accent hover:text-white shadow-xs'
+              : 'border-archive-accent/35 bg-white text-archive-accent/55 shadow-none',
             isSharing && 'cursor-wait opacity-90',
             isBusy && !isSharing && 'opacity-60 cursor-not-allowed'
           )}

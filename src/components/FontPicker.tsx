@@ -13,11 +13,11 @@ export interface FontPickerProps {
 }
 
 /**
- * Custom font selector conforming to Warm Editorial design tokens.
+ * Custom font selector conforming to Light Archival Editorial design tokens.
  * Features:
  * - 2-column card grid with tactile feedback
  * - Font name and sample phrase ("С любовью") rendered directly in the font's own typeface
- * - Active state highlighted with Terracotta #C56A4A border and subtle tinted background without layout shifts
+ * - Active state highlighted with archival red border and subtle tinted background without layout shifts
  * - Full accessibility with semantic buttons, aria-pressed, and distinct focus rings
  */
 export const FontPicker: React.FC<FontPickerProps> = ({
@@ -48,10 +48,10 @@ export const FontPicker: React.FC<FontPickerProps> = ({
             aria-label={`Шрифт: ${font.name}`}
             data-testid={`font-option-${font.id}`}
             className={cn(
-              'group relative flex flex-col justify-between p-3 rounded-xl text-left cursor-pointer transition-all duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-[0.98]',
+              'group relative flex flex-col justify-between p-3 rounded-2xl text-left cursor-pointer transition-all duration-160 ease-[cubic-bezier(0.22,1,0.36,1)] border focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-archive-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-archive-surface active:scale-[0.98]',
               isSelected
-                ? 'border-terracotta bg-terracotta/10 text-terracotta shadow-[0_4px_12px_-2px_rgba(197,106,74,0.18)]'
-                : 'border-graphite/10 bg-white/50 hover:bg-white hover:border-graphite/25 text-graphite hover:shadow-sm'
+                ? 'border-archive-accent bg-archive-accent-soft text-archive-accent shadow-[0_4px_12px_-2px_rgba(180,44,35,0.18)]'
+                : 'border-archive-border bg-white hover:bg-white hover:border-archive-text/30 text-archive-text hover:shadow-xs'
             )}
           >
             {/* Header: Font Name & Check icon */}
@@ -66,7 +66,7 @@ export const FontPicker: React.FC<FontPickerProps> = ({
               {isSelected && (
                 <div
                   data-testid={`font-selected-badge-${font.id}`}
-                  className="w-4 h-4 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 ml-1 shadow-sm"
+                  className="w-4 h-4 rounded-full bg-archive-accent text-white flex items-center justify-center shrink-0 ml-1 shadow-xs"
                 >
                   <Check className="w-2.5 h-2.5" aria-hidden="true" strokeWidth={3} />
                 </div>
@@ -76,14 +76,14 @@ export const FontPicker: React.FC<FontPickerProps> = ({
             {/* Cyrillic Preview sample rendered in the font itself */}
             <p
               data-testid={`font-sample-${font.id}`}
-              className="text-xs text-graphite/75 truncate mt-0.5 leading-snug"
+              className="text-xs text-archive-text-secondary truncate mt-0.5 leading-snug"
               style={{ fontFamily: font.fontFamily }}
             >
               {sampleText}
             </p>
 
             {/* Subtle font category tag */}
-            <div className="flex items-center justify-between mt-2 pt-1 border-t border-graphite/5 text-[10px] uppercase font-sans tracking-wider text-graphite/65">
+            <div className="flex items-center justify-between mt-2 pt-1 border-t border-archive-border-subtle text-[10px] uppercase font-sans tracking-wider text-archive-text-muted">
               <span>{font.category}</span>
             </div>
           </button>
@@ -92,4 +92,3 @@ export const FontPicker: React.FC<FontPickerProps> = ({
     </div>
   );
 };
-

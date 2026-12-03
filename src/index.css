@@ -8,10 +8,25 @@
 @import "@fontsource/inter/cyrillic-700.css";
 @import "@fontsource/inter/latin-700.css";
 
+@import "@fontsource/montserrat/cyrillic-300.css";
+@import "@fontsource/montserrat/latin-300.css";
 @import "@fontsource/montserrat/cyrillic-400.css";
 @import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/cyrillic-500.css";
+@import "@fontsource/montserrat/latin-500.css";
+@import "@fontsource/montserrat/cyrillic-600.css";
+@import "@fontsource/montserrat/latin-600.css";
 @import "@fontsource/montserrat/cyrillic-700.css";
 @import "@fontsource/montserrat/latin-700.css";
+
+@import "@fontsource/pt-serif/cyrillic-400.css";
+@import "@fontsource/pt-serif/latin-400.css";
+@import "@fontsource/pt-serif/cyrillic-400-italic.css";
+@import "@fontsource/pt-serif/latin-400-italic.css";
+@import "@fontsource/pt-serif/cyrillic-700.css";
+@import "@fontsource/pt-serif/latin-700.css";
+@import "@fontsource/pt-serif/cyrillic-700-italic.css";
+@import "@fontsource/pt-serif/latin-700-italic.css";
 
 @import "@fontsource/playfair-display/cyrillic-400.css";
 @import "@fontsource/playfair-display/latin-400.css";
@@ -40,17 +55,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #F7F2EA;
-  --color-paper: #FAF7F2;
-  --color-graphite: #1F1B16;
-  --color-terracotta: #C56A4A;
-  --color-terracotta-cta: #A84E31;
-  --color-terracotta-cta-hover: #934228;
-  --color-gold: #C9A227;
-  --color-forest: #2C4A3E;
-  --color-bordeaux: #6E2638;
+  /* Light Archival Editorial palette (archive.mos.ru) */
+  --color-archive-bg: #ffffff;
+  --color-archive-surface: #f6f4ee;
+  --color-archive-surface-hover: #ece8dc;
+  --color-archive-accent: #b42c23;
+  --color-archive-accent-hover: #96221b;
+  --color-archive-accent-soft: rgba(180, 44, 35, 0.11);
+  --color-archive-text: #1f4d34;
+  --color-archive-text-secondary: #24573b;
+  --color-archive-text-muted: #3f6e52;
+  --color-archive-badge-green: #245238;
+  --color-archive-gold: #8c6a2b;
+  --color-archive-water: #728da8;
+  --color-archive-border: rgba(50, 71, 55, 0.16);
+  --color-archive-border-subtle: rgba(50, 71, 55, 0.08);
 
-  --font-sans: 'Inter', sans-serif;
+  /* Typography tokens */
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'PT Serif', Georgia, serif;
+  --font-inter: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-cormorant: 'Cormorant Garamond', serif;
   --font-montserrat: 'Montserrat', sans-serif;
@@ -58,33 +82,48 @@
   --font-marck: 'Marck Script', cursive;
   --font-badscript: 'Bad Script', cursive;
   --font-neucha: 'Neucha', cursive;
+
+  /* Transition easing */
+  --ease-archival: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   body {
-    font-family: 'Inter', sans-serif;
-    background-color: #F7F2EA;
-    color: #1F1B16;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #1f4d34;
+    font-weight: 500;
+    line-height: 1.55;
   }
 }
 
-/* Warm Editorial Scrollbar */
+/* Archival Editorial Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F0E8DC;
+  background: #f6f4ee;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D9CEBF;
-  border-radius: 4px;
+  background: rgba(50, 71, 55, 0.24);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C56A4A;
+  background: #b42c23;
+}
+
+/* Mobile horizontal tab strip scrollbar hiding & fade mask */
+.ps-tablist-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ps-tablist-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* Card selection badge entrance animation */
@@ -100,17 +139,26 @@
 }
 
 .animate-badge-pop {
-  animation: badge-pop 150ms ease-out both;
+  animation: badge-pop 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Accessibility & Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .ps-root:not(.ps-animations-on) *,
+  .ps-root:not(.ps-animations-on) *::before,
+  .ps-root:not(.ps-animations-on) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.ps-reduced-motion *,
+.ps-reduced-motion *::before,
+.ps-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

@@ -6,36 +6,40 @@
 
 ## 1. Концепция и ключевые ограничения
 
-**Postcard Studio** — одностраничное клиентское веб-приложение (Single Page Application) для персонализации и оформления открыток в эстетике тёплого редакционного журнала / авторской полиграфии (Editorial / Boutique Stationery).
+**Postcard Studio** — одностраничное клиентское веб-приложение (Single Page Application) для персонализации и оформления открыток из коллекции Главархива Москвы (`https://archive.mos.ru/`) в единой эстетике **Light Archival Editorial**.
 
 ### Строгие архитектурные ограничения
 1. **Zero Backend**: Приложение работает полностью на стороне клиента. Никаких внешних серверов, баз данных или сторонних API.
 2. **Без пользовательской загрузки картинок**: Запрещены любые элементы вида `<input type="file">` или drag-and-drop пользовательских изображений. Пользователь выбирает открытки исключительно из предустановленной галереи студии.
 3. **Хранение открыток**: Все шаблоны открыток располагаются строго в директории `src/assets/cards/` и динамически импортируются через Vite API: `import.meta.glob('/src/assets/cards/*.{png,jpg,jpeg,webp,svg}', { eager: true })`.
-4. **Локальная автономная типографика**: Никаких внешних CDN (Google Fonts и др.). Все шрифты устанавливаются как npm-пакеты семейства `@fontsource` с гарантированной поддержкой кириллического диапазона символов (`cyrillic`).
-5. **Экспорт без артефактов**: Экспорт открытки в растровое изображение выполняется на клиенте с помощью `html-to-image` с сохранением физических пропорций открытки.
+4. **Локальная автономная типографика**: Никаких внешних CDN (Google Fonts и др.). Все шрифты устанавливаются как npm-пакеты семейства `@fontsource` с импортом только сабсетов `cyrillic` и `latin`.
+5. **Экспорт без артефактов и требования к CSP**: Экспорт открытки в растровое изображение выполняется на клиенте с помощью `html-to-image` с сохранением физических пропорций открытки. Для корректной работы `html-to-image`, `SignatureOverlay` и `sonner` на Nginx/портале `archive.mos.ru` заголовок `Content-Security-Policy` **обязан** сохранять `img-src 'self' data: blob:`, `font-src 'self' data:` и `style-src 'self' 'unsafe-inline'` (как зафиксировано в `index.html`).
 
 ---
 
-## 2. Визуальный стиль и дизайн-система (Editorial / Boutique Stationery)
+## 2. Визуальный стиль и дизайн-система (Light Archival Editorial)
 
 > 📐 **Мастер дизайн-системы**: Полная спецификация токенов, анимаций, состояний hover/focus и правил доступности зафиксирована в [design-system/MASTER.md](./design-system/MASTER.md). При разработке UI-компонентов всегда сверяться с этим файлом.
 
-Эстетика вдохновлена винтажными художественными журналами, тактильной текстурной бумагой и премиальной авторской канцелярией.
+Эстетика согласована с визуальным стандартом спецпроектов Главархива Москвы (`https://archive.mos.ru/`): чистый белый лист `#FFFFFF`, плоские тёплые бумажные карточки `#F6F4EE` без `backdrop-blur`, хвойно-зелёная типографика и архивный карминно-красный акцент.
 
 ### Цветовая палитра
-- **Фон полотна**: Тёплый кремовый `#F7F2EA` (Cream) с деликатным линейным градиентом или бумажным свечением.
-- **Основной текст и контуры**: Мягкий тёмный графит `#1F1B16` (Graphite) — избегать чистого чёрного `#000000`.
-- **Акцент 1 (Основной)**: Терракота `#C56A4A` (Terracotta) — кнопки действий, активные табы, акцентные бейджи.
-- **Акцент 2 (Премиальный)**: Приглушённое состаренное золото `#C9A227` (Antique Gold) — декоративные элементы, рамки, подсветка.
-- **Дополнительные свотчи подписи**:
+- **Фон полотна**: Чистый белый `#FFFFFF` (`--color-archive-bg`).
+- **Поверхности карточек и пилюль**: Тёплая бумага `#F6F4EE` (`--color-archive-surface`), hover `#ECE8DC` (`--color-archive-surface-hover`).
+- **Основной текст и контуры**: Глубокий хвойно-зелёный `#1F4D34` (`--color-archive-text`), вторичный `#24573B`, приглушённый `#3F6E52`.
+- **Основной акцент (CTA, заголовки, активные состояния)**: Архивный карминно-красный `#B42C23` (`--color-archive-accent`), hover `#96221B`.
+- **Вторичные акценты**: Античное золото `#8C6A2B`, тёмный хвойный `#245238`, сланец `#728DA8`.
+- **Палитра чернил подписи (`COLOR_SWATCHES`)**:
+  - Хвойный `#1F4D34` (по умолчанию)
   - Белый `#FFFFFF`
-  - Глубокий лес `#2C4A3E` (Deep Forest)
-  - Винный бордо `#6E2638` (Bordeaux)
+  - Архивный красный `#B42C23`
+  - Античное золото `#8C6A2B`
+  - Графит `#1F1B16`
+  - Сланец `#3F5C7A`
 
 ### Типографика
-- **Интерфейс (UI & Controls)**: `Inter` (sans-serif) — чёткая, строгая и нейтральная навигация.
-- **Заголовки и акценты**: `Playfair Display` или `Cormorant Garamond` (serif) — классический журнальный штрих.
+- **Заголовки и акценты (`--font-display`)**: `PT Serif` (`400`, `400-italic`, `700`, `700-italic`). Главный `<h1>` — курсив `PT Serif Italic` цвета `#B42C23`; заголовки секций `<h2>` — `PT Serif Bold` цвета `#1F4D34`.
+- **Интерфейс (`--font-sans`)**: `Montserrat` (`300`, `400`, `500`, `600`, `700`), базовый размер `16px`, `font-weight: 500`, `line-height: 1.55`.
 - **Шрифты надписей на открытках (`FONTS`)**:
   1. `Inter` (sans-serif)
   2. `Montserrat` (sans-serif)
@@ -107,50 +111,54 @@ export type ColorSwatch = {
 postcard_studio-web/
 ├── ARCHITECTURE.md                 # Главный архитектурный документ (этот файл)
 ├── design-system/
-│   └── MASTER.md                   # Спецификация дизайн-системы Warm Editorial
+│   └── MASTER.md                   # Спецификация дизайн-системы Light Archival Editorial
 ├── eslint.config.js                # ESLint flat-конфигурация (TS, React Hooks, jsx-a11y)
-├── index.html                      # HTML-контейнер со строгой CSP и favicon
+├── index.html                      # HTML-контейнер со строгой CSP, OG-тегами и ./favicon.svg
 ├── package.json                    # Зависимости и npm-скрипты
 ├── public/
-│   └── favicon.svg                 # Минималистичный SVG-фавикон в палитре Warm Editorial
+│   └── favicon.svg                 # Минималистичный SVG-фавикон в палитре archive.mos.ru
 ├── tsconfig.json                   # Корневая конфигурация TypeScript (project references)
 ├── tsconfig.app.json               # Конфигурация компиляции клиентского кода src/
 ├── tsconfig.node.json              # Конфигурация для скриптов сборки Vite/Vitest
-├── vite.config.ts                  # Конфигурация сборщика Vite + @tailwindcss/vite и alias @ -> src/
+├── vite.config.ts                  # Конфигурация Vite (relative base './', Tailwind v4, alias @)
 ├── vitest.config.ts                # Конфигурация Vitest (jsdom, setupFiles)
 └── src/
     ├── assets/
     │   └── cards/                  # Каталог предустановленных открыток (.png, .webp, .jpg, .svg)
     ├── components/                 # UI-компоненты редактора
     │   ├── ui/
-    │   │   └── StudioSection.tsx   # Переиспользуемая обёртка секций панели управления
+    │   │   └── StudioSection.tsx   # Плоская архивная карточка-секция панели управления
     │   ├── __tests__/              # Интеграционные и компонентные тесты
-    │   ├── CardPicker.tsx          # Галерея шаблонов открыток
+    │   ├── CardPicker.tsx          # Галерея шаблонов открыток с фильтрами-пилюлями
     │   ├── CardStage.tsx           # Подиум открытки с ResizeObserver
-    │   ├── ControlsPanel.tsx       # Панель из 5 секций настройки открытки
-    │   ├── ErrorBoundary.tsx       # Предохранитель рабочей области в стиле Warm Editorial
-    │   ├── ExportButton.tsx        # Скачивание PNG и нативный шеринг (Web Share API)
+    │   ├── ControlsPanel.tsx       # Панель из 5 секций и скроллящимся таббаром на мобильных
+    │   ├── ErrorBoundary.tsx       # Предохранитель рабочей области в архивном стиле
+    │   ├── ExportButton.tsx        # Кнопки-пилюли скачивания PNG и шеринга (Web Share API)
     │   ├── FontPicker.tsx          # Кастомный селектор кириллических шрифтов
     │   ├── SignatureOverlay.tsx    # Перетаскиваемый оверлей подписи
-    │   └── ToastProvider.tsx       # Провайдер уведомлений Sonner
+    │   ├── StudioHeader.tsx        # Портальная шапка Главархива Москвы с нейтральным декором
+    │   └── ToastProvider.tsx       # Провайдер уведомлений Sonner в палитре archive.mos.ru
     ├── data/
     │   ├── cards.ts                # Словарь шаблонов, парсер glob и извлечение ID
-    │   └── fonts.ts                # Реестр шрифтов FONTS и цветовой палитры COLOR_SWATCHES
+    │   └── fonts.ts                # Реестр шрифтов FONTS и палитры COLOR_SWATCHES
     ├── hooks/                      # Пользовательские хуки
     │   ├── useCardTemplates.ts     # Автоматический импорт шаблонов через import.meta.glob
+    │   ├── useEmbedBridge.ts       # Двусторонний postMessage + ResizeObserver мост для iframe
     │   ├── useImageDimensions.ts   # Определение натуральных размеров и ориентации изображения
     │   └── usePostcardEditor.ts    # Состояние редактора, автосохранение черновика и сброс
     ├── lib/
-    │   ├── __tests__/              # Unit-тесты чистых утилит (геометрия, имена файлов)
+    │   ├── __tests__/              # Unit-тесты чистых утилит (геометрия, типографика, embed, файлы)
     │   ├── cn.ts                   # Утилита объединения Tailwind-классов (clsx + tailwind-merge)
+    │   ├── embedConfig.ts          # Парсер query-параметров (?embed=1&header=0&intro=0&footer=0&anim=0)
     │   ├── exportPostcard.ts       # Экспорт в PNG через html-to-image, Blob URL и Web Share API
     │   ├── filename.ts             # Форматирование читаемого имени экспортируемого файла
-    │   └── geometry.ts             # Чистая математика координат, clamp и сетка пресетов 3x3
+    │   ├── geometry.ts             # Чистая математика координат, clamp и сетка пресетов 3x3
+    │   └── typography.ts           # Русская микротипографика fixTypography() (неразрывные пробелы)
     ├── test/
     │   └── setup.ts                # Моки ResizeObserver, document.fonts, HTMLImageElement, localStorage
     ├── types/
     │   └── postcard.ts             # Единые типы сущностей открытки, подписи и пресетов
-    ├── App.tsx                     # Корневой интерфейс приложения
+    ├── App.tsx                     # Корневой интерфейс приложения и интеграция embedConfig
     ├── index.css                   # Tailwind CSS v4 (@import, @theme) и сабсеты @fontsource/*
     └── main.tsx                    # Точка входа React 19
 ```

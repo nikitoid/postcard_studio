@@ -20,7 +20,7 @@ export const DEFAULT_SIGNATURE: SignatureState = {
   from: '',
   fontId: FONTS[0].id,
   fontSizePct: 4.5,
-  color: '#1F1B16',
+  color: '#1F4D34',
   textShadow: true,
   textAlign: 'left',
   xPct: DEFAULT_POSITION.xPct,
